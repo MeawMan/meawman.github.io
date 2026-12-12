@@ -9,6 +9,7 @@
     "showPhone": false,
     "bootScreen": true,
     "flowBackground": true,
+    "toolsSiteUrl": "",
     "sections": {
       "about": true,
       "tools": true,
