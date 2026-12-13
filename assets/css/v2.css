@@ -243,10 +243,50 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .chips button[aria-pressed=true]{background:var(--river);border-color:var(--river);color:#fff}
 .deep .chips button{background:rgba(143,224,213,.08);border-color:rgba(143,224,213,.2);color:#e9f6f4}
 .deep .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.tools{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:24px}
+.bench{margin-top:28px;display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.5fr);gap:28px;align-items:start}
+.t-index{display:flex;flex-direction:column;gap:4px}
+.t-row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 12px 9px 14px;text-align:left;font:inherit;color:#e9f6f4;background:none;border:1px solid transparent;border-radius:12px;cursor:pointer;position:relative;isolation:isolate;overflow:hidden;transition:background var(--dur-2),border-color var(--dur-2)}
+.t-row::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,transparent),transparent 85%);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-4) var(--ease-out)}
+.t-row::after{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c);transform:scaleY(0);transition:transform var(--dur-3) var(--ease-out)}
+.t-row:hover{background:rgba(143,224,213,.06)}
+.t-row[aria-selected=true]{background:#0b3438;border-color:rgba(143,224,213,.2)}
+.t-row[aria-selected=true]::before{transform:scaleX(1)}
+.t-row[aria-selected=true]::after{transform:scaleY(1)}
+.t-row:focus-visible{outline:2px solid var(--foam);outline-offset:2px}
+.t-row .sig{width:60px;height:26px;opacity:.7;transition:opacity var(--dur-2)}
+.t-row[aria-selected=true] .sig,.t-row:hover .sig{opacity:1}
+.t-nm{min-width:0;display:grid;gap:3px}
+.t-nm b{font:600 16px/1.2 var(--head)}
+.t-nm small{font-size:13px;line-height:1.3;color:#a9c9c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-row .badge{font-size:11.5px;padding:2px 8px}
+.t-row.gone{display:none}
+.js .t-index[data-r] .t-row{opacity:0;transform:translateX(-14px)}
+.js .t-index.in .t-row{opacity:1;transform:none;transition:opacity var(--dur-3) var(--ease-out) var(--d),transform var(--dur-4) var(--ease-out) var(--d),background var(--dur-2),border-color var(--dur-2)}
+.js .t-index[data-r].in{animation:none}
+.tool.t-pane{position:sticky;top:84px}
+.t-pane>*{transition:opacity .16s var(--ease-in-out),transform .16s var(--ease-in-out)}
+.t-pane.swap-out>*{opacity:0;transform:translateY(6px)}
+.t-pane.swap-in .stage{animation:pane-in var(--dur-4) var(--ease-out)}
+.t-pane.swap-in .t-body>*{animation:rise-s var(--dur-4) var(--ease-out) backwards}
+.t-pane.swap-in .t-body>:nth-child(2){animation-delay:50ms}.t-pane.swap-in .t-body>:nth-child(3){animation-delay:100ms}.t-pane.swap-in .t-body>:nth-child(4){animation-delay:150ms}.t-pane.swap-in .t-body>:nth-child(5){animation-delay:200ms}
+@keyframes pane-in{from{opacity:0;transform:scale(.985)}}
+@keyframes rise-s{from{opacity:0;transform:translateY(8px)}}
+.t-pane .t-go{align-items:flex-start}
+.t-pane .t-go details{flex:1;margin-top:0}
+@media (max-width:959px){
+  .bench{grid-template-columns:1fr;gap:16px}
+  .t-index{flex-direction:row;overflow-x:auto;gap:8px;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .t-row{flex:none;width:auto;min-height:48px;grid-template-columns:auto auto;gap:8px;padding:8px 14px 8px 12px;border-color:rgba(143,224,213,.16);border-radius:999px;scroll-snap-align:start}
+  .t-row::after{left:12px;right:12px;top:auto;bottom:0;width:auto;height:3px;transform:scaleX(0)}
+  .t-row[aria-selected=true]::after{transform:scaleX(1)}
+  .t-row .sig{width:40px;height:18px}
+  .t-nm small,.t-row .badge{display:none}
+  .t-nm b{font-size:14.5px;white-space:nowrap}
+  .tool.t-pane{position:relative;top:0}
+}
 .tool{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;padding:0;border-radius:var(--r);background:#0b3438;border:1px solid rgba(143,224,213,.14);overflow:hidden;transition:transform var(--dur-3) var(--ease-out),border-color var(--dur-2),box-shadow var(--dur-3)}
 .tool::before{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(143,224,213,.16),transparent 45%);opacity:0;transition:opacity var(--dur-2);pointer-events:none}
-.tool:hover{transform:translateY(-4px);border-color:rgba(143,224,213,.4);box-shadow:0 24px 48px -24px rgba(0,0,0,.6)}
+.tool:hover{border-color:rgba(143,224,213,.3)}
 .tool:hover::before{opacity:1}
 .tool.gone{display:none}
 .t-what{margin-top:10px;font-size:14.5px;color:#b6d1cd}
@@ -482,7 +522,7 @@ section:not(.on-screen) svg *,section:not(.on-screen) .ecard::after,section:not(
 .prog.run{animation:prog 5.2s linear forwards}
 .prog.run.first{animation-delay:var(--lag,0s)}
 @keyframes prog{to{transform:scaleX(1)}}
-.tool:hover .prog,.tool:focus-within .prog{animation-play-state:paused}
+.t-pane.held .prog,.tool:focus-within .prog{animation-play-state:paused}
 .stage-bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:12px;background:rgba(6,41,45,.84);border:1px solid rgba(143,224,213,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .cap{flex:1;min-width:0;margin:0;font-size:13.5px;line-height:1.35;color:#e9f6f4;animation:swap var(--dur-3) var(--ease-out)}
 .dots{display:flex;flex:none}
@@ -509,6 +549,7 @@ section:not(.on-screen) svg *,section:not(.on-screen) .ecard::after,section:not(
 .sig .a{stroke:var(--c);stroke-width:2.2}
 .sig .b{stroke:rgba(233,246,244,.45);stroke-width:1.6;stroke-dasharray:4 4}
 .sig .f{fill:var(--c);opacity:.22;stroke:none}
+.sig .e{stroke:var(--c);stroke-width:1.4;opacity:.9}
 .sig *{transform-box:fill-box}
 .playing .k-gap .b{stroke:#e9f6f4;stroke-dasharray:5 5;animation:rflow .8s linear infinite}
 .playing .k-band .f{transform-origin:50% 100%;animation:breathe 3.6s var(--ease-in-out) infinite alternate}
@@ -595,6 +636,9 @@ section.on-screen .head.wet h2::after{animation-play-state:running}
   .snap{transition:opacity .15s!important;transform:none!important}
   .prog,.band:not(.deep)::before{display:none}
   .js .tool[data-r] .stage{clip-path:none!important}
+  .js .t-index .t-row{opacity:1!important;transform:none!important}
+  .t-pane.swap-in .stage,.t-pane.swap-in .t-body>*{animation:none!important}
+  .t-pane>*{transition:none}
   .sig *{animation:none!important}
   .head h2::after{transform:none!important;animation:none!important}
   .ecard::before{display:none}
