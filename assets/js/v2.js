@@ -107,6 +107,7 @@
     if (new URLSearchParams(location.search).has('preview')) {
       try { const d = localStorage.getItem('mrj_draft'); if (d) return JSON.parse(d); } catch (e) { /* ignore */ }
     }
+    if (window.__content) { try { return await window.__content; } catch (e) { /* fall through and try again */ } }
     const res = await fetch('data/content.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
@@ -177,7 +178,8 @@
     $('#heroStatus').textContent = p.status || '';
     const words = p.name.split(' ');
     const nm = $('#heroName');
-    nm.innerHTML = '<span class="sr">' + esc(p.name) + '</span>' + words.map((w, i) => '<span class="ln" aria-hidden="true"><span style="--i:' + i + '">' + esc(w) + '</span></span>').join('');
+    // the name is already in the page, split into words, so the intro can start before the data arrives
+    if (($('.sr', nm) || {}).textContent !== p.name) nm.innerHTML = '<span class="sr">' + esc(p.name) + '</span>' + words.map((w, i) => '<span class="ln" aria-hidden="true"><span style="--i:' + i + '">' + esc(w) + '</span></span>').join('');
     $('#heroBio').innerHTML = md(p.bio);
     const links = [{ label: 'Email', url: 'mailto:' + primaryEmail(), icon: 'mail' }].concat((D.links || []).filter((l) => l.url));
     $('#socials').innerHTML = links.map((l) => '<a href="' + esc(safeUrl(l.url)) + '"' + (l.icon === 'mail' ? '' : ' target="_blank" rel="noopener"') + '>' + svgI(ICONS[l.icon] || ICONS.link, 16) + '<span>' + esc(l.label) + '</span>' + (l.icon === 'mail' ? '' : NEW_TAB) + '</a>').join('');
@@ -188,7 +190,6 @@
       $('#nowTitle').textContent = p.currentQuest;
       $('#nowMeta').textContent = [job && job.org.replace(/^.*\(([^)]+)\).*$/, '$1'), site && site.lat.toFixed(2) + '°N ' + site.lon.toFixed(2) + '°E'].filter(Boolean).join(' · ');
     } else $('#nowCard').hidden = true;
-    $$('.hero-in > :not(.name)').forEach((el, i) => el.style.setProperty('--d', (380 + i * 110) + 'ms'));
     rotateRoles(p.roles || []);
   }
   function rotateRoles(roles) {
@@ -476,6 +477,11 @@
     if (site && toolSlug(t)) return safeUrl(site.replace(/\/?$/, '/') + 'request.html?tool=' + encodeURIComponent(toolSlug(t)));
     return accessMail(t);
   }
+  // Open tool: the tool's page on the tools site; it asks for Google sign-in and offers a request form to anyone without access
+  function openHref(t) {
+    const site = (D.settings && D.settings.toolsSiteUrl || '').trim();
+    return site && toolSlug(t) ? safeUrl(site.replace(/\/?$/, '/') + 'tools/' + encodeURIComponent(toolSlug(t)) + '/') : '';
+  }
   function accessMail(t) {
     const subject = 'Access request: ' + t.name;
     const body = 'Hi Joy,\n\nI would like access to ' + t.name + '.\n\nWhat I would use it for:\n\nName and organisation:\n';
@@ -519,9 +525,9 @@
         '<div class="t-go"><details><summary>What it does</summary><p>' + esc(t.description) + '</p>' +
         (io.in.length ? '<div class="io"><div><b>Takes</b><ul>' + li(io.in) + '</ul></div><div><b>Gives</b><ul>' + li(io.out) + '</ul></div></div>' : '') +
         ((t.features || []).length ? '<p class="fh">Features</p><ul>' + li(t.features) + '</ul>' : '') + '</details>' +
-        (/^mailto:/.test(accessHref(t))
-          ? '<a class="launch" href="' + esc(accessHref(t)) + '" data-access="' + esc(t.name) + '">Request access <span class="ar" aria-hidden="true">→</span><span class="sr"> to ' + esc(t.name) + '</span></a>'
-          : '<a class="launch" href="' + esc(accessHref(t)) + '" target="_blank" rel="noopener">Request access <span class="ar" aria-hidden="true">↗</span><span class="sr"> to ' + esc(t.name) + ' on the tools site (opens in a new tab)</span></a>') +
+        '<div class="t-acts">' + (openHref(t)
+          ? '<a class="launch" href="' + esc(openHref(t)) + '" target="_blank" rel="noopener">Open tool <span class="ar" aria-hidden="true">↗</span><span class="sr"> ' + esc(t.name) + ' (sign in with Google; opens in a new tab)</span></a>'
+          : '<a class="launch" href="' + esc(accessHref(t)) + '" data-access="' + esc(t.name) + '">Request access <span class="ar" aria-hidden="true">→</span><span class="sr"> to ' + esc(t.name) + '</span></a>') + '</div>' +
         '</div></div>';
     }
 
@@ -672,15 +678,15 @@
       rivers += '<path class="riv draw' + (main ? '' : ' minor') + '" stroke-width="' + w + '" d="' + d + '"><title>' + k + '</title></path>';
       if (main) flows += '<path class="riv flow" stroke-width="' + (w * 0.6).toFixed(1) + '" d="' + d + '"/>';
     });
-    const [bx, by] = proj(90.55, 21.15), [nx, ny] = proj(90.72, 24.93);
+    const [bx, by] = proj(90.55, 21.15);
     const pins = sites.map((s, i) => {
       const [x, y] = proj(s.lon, s.lat);
       return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"><g class="pin' + (s.current ? ' here' : '') + '" data-i="' + i + '" style="--td:' + (1.2 + i * 0.08).toFixed(2) + 's;--dd:' + (i * 0.21).toFixed(2) + 's">' +
-        '<circle class="ring" r="8"/><circle class="core" r="6"/></g></g>';
+        '<circle class="halo" r="15"/><circle class="ring" r="8"/><circle class="core" r="6"/></g></g>';
     }).join('');
     svg.innerHTML = '<path class="land" d="' + BD_PATH + '"/>' + rivers + flows +
-      '<text class="mlab big" x="' + nx.toFixed(1) + '" y="' + ny.toFixed(1) + '" text-anchor="middle">Bangladesh</text>' +
-      '<text class="mlab big" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" text-anchor="middle">Bay of Bengal</text>' + pins;
+      '<text class="mlab big" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" text-anchor="middle">Bay of Bengal</text>' + pins +
+      '<g class="mtag" aria-hidden="true"><rect rx="7" height="24"/><text y="16.5"></text></g>';
 
     const num = (i) => String(i + 1).padStart(2, '0');
     const sel0 = Math.max(0, sites.findIndex((s) => s.current));
@@ -693,6 +699,25 @@
       card.innerHTML = '<p class="k"><span>Site ' + num(i) + ' of ' + sites.length + '</span>' + (s.current ? '<span>Current project</span>' : '') + '</p><h3>' + esc(s.name) + '</h3><p class="w">' + esc(s.what) + '</p>' +
         '<p class="m"><span>' + esc([s.org, s.year].filter(Boolean).join(' · ')) + '</span><span>' + Number(s.lat).toFixed(2) + '°N, ' + Number(s.lon).toFixed(2) + '°E</span></p>';
       $$('[data-i]', $('#map')).forEach((el) => { el.classList.toggle('on', +el.dataset.i === i); if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', String(+el.dataset.i === i)); });
+      svg.classList.add('picked');
+      tagAt(i);
+    }
+    // the selected site's name sits beside its pin, on whichever side has room
+    function tagAt(i) {
+      const tag = $('.mtag', svg); if (!tag) return;
+      const s = sites[i], [x, y] = proj(s.lon, s.lat), tx = $('text', tag), rc = $('rect', tag);
+      tx.textContent = s.name.replace(/\s*\(.*\)\s*$/, '');
+      let w = 0; try { w = tx.getComputedTextLength(); } catch (e) { /* not laid out yet */ }
+      if (!w) w = tx.textContent.length * 6.6;
+      const W = w + 20;
+      let gx = x + 16, gy = y - 12;
+      if (gx + W > 396) gx = x - 16 - W;
+      // too long for either side: centre it above the pin (below it near the top edge)
+      if (gx < 4) { gx = Math.min(Math.max(x - W / 2, 4), 396 - W); gy = y > 48 ? y - 40 : y + 16; }
+      gy = Math.min(Math.max(gy, 4), 452);
+      rc.setAttribute('width', W.toFixed(1)); tx.setAttribute('x', '10');
+      tag.setAttribute('transform', 'translate(' + gx.toFixed(1) + ' ' + gy.toFixed(1) + ')');
+      tag.classList.toggle('here', !!s.current);
     }
     const idx = (e) => { const el = e.target.closest('[data-i]'); return el ? +el.dataset.i : -1; };
     const stopTour = () => { if (!touched) card.setAttribute('aria-live', 'polite'); touched = true; clearInterval(tour); };

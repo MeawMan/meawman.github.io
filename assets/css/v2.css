@@ -128,6 +128,14 @@ html:not(.js) .xp{display:none}
 .now{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(80px,12vh,120px);width:min(340px,calc(100% - 32px));padding:18px 20px;border-radius:var(--r);background:rgba(6,41,45,.55);border:1px solid rgba(143,224,213,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .js .now{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) 1.1s,transform 1s var(--ease) 1.1s}
 .ready .now{opacity:1;transform:none}
+/* the hero plays its intro as soon as it is on the page, without waiting for the data */
+@keyframes h-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes h-word{from{transform:translateY(105%) skewY(6deg)}to{transform:none}}
+.js .hero.go .name .ln span{animation:h-word .9s var(--ease) both;animation-delay:calc(var(--i)*90ms + 60ms)}
+.js .hero.go .hero-in>:not(.name){animation:h-rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
+.hero-in>.status{--d:0ms}.hero-in>.role{--d:320ms}.hero-in>.bio{--d:400ms}.hero-in>.cta{--d:480ms}.hero-in>.socials{--d:560ms}
+.js .hero.go .now{animation:h-rise .8s var(--ease) .7s both}
+.socials a{animation:h-rise .5s var(--ease) both}
 .now-k{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--foam)}
 .now-t{margin-top:8px;font-family:var(--head);font-weight:600;font-size:17px;line-height:1.3}
 .now-m{margin-top:6px;font:13px var(--mono);color:#a9c9c5}
@@ -368,6 +376,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .launch:hover{transform:translateY(-2px);box-shadow:var(--glow)}
 .launch:hover .ar{transform:translateX(4px)}
 .launch:active{transform:none}
+.t-acts{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:flex-end}
 
 /* ---------- map ---------- */
 .map{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -389,7 +398,22 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .pin.here circle.core{fill:var(--accent);stroke:var(--deep)}
 .pin .ring{fill:none;stroke:var(--river);stroke-width:1.5;opacity:0}
 .pin.here .ring{stroke:#d19a10}
-.pin .ring{animation:ring 2.6s var(--ease) infinite;animation-delay:var(--dd);transform-box:fill-box;transform-origin:center}
+.pin .ring{transform-box:fill-box;transform-origin:center}
+.pin.on .ring{animation:ring 2.2s var(--ease) infinite}
+/* the chosen site: bright core, soft halo, a ripple and its name; the others step back */
+.pin .halo{fill:var(--foam);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity var(--dur-2),transform var(--dur-3) var(--ease-out)}
+.pin.on .halo{opacity:.18;transform:none}
+.pin.on .ring{stroke:var(--foam)}.pin.here.on .ring{stroke:var(--accent)}
+.pin.on:not(.here) circle.core{fill:light-dark(#0b5d57,var(--foam))}
+.pin.on .halo{fill:light-dark(#0b5d57,var(--foam))}
+.pin.on:not(.here) .ring{stroke:light-dark(#0b5d57,var(--foam))}
+#bd .pin{transition:opacity var(--dur-2)}
+#bd.picked .pin:not(.on):not(:hover) circle.core{opacity:.55}
+.mtag{pointer-events:none;transition:transform var(--dur-3) var(--ease-out),opacity var(--dur-2)}
+.js #bd:not(.drawn) .mtag{opacity:0}
+.mtag rect{fill:var(--deep);stroke:var(--foam);stroke-width:1}
+.mtag.here rect{stroke:var(--accent)}
+.mtag text{font:600 12px var(--body);fill:#e9f6f4}
 @keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .pin.on circle.core,.pin:hover circle.core,.pin:focus-visible circle.core{transform:scale(1.5)}
 .js #bd .pin{opacity:0;transform:translateY(-12px);transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-4) var(--ease-spring);transition-delay:var(--td)}
@@ -408,7 +432,11 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .site-list button:hover{border-color:color-mix(in srgb,var(--river) 50%,var(--line));transform:translateX(3px)}
 .site-list button i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--river)}
 .site-list button.here i{background:var(--accent);box-shadow:0 0 0 2px var(--deep)}
-.site-list button.on{border-color:var(--river);background:color-mix(in srgb,var(--river) 10%,var(--card))}
+.site-list button.on{border-color:light-dark(#0b5d57,var(--foam));background:color-mix(in srgb,light-dark(#0b5d57,var(--foam)) 14%,var(--card));color:light-dark(var(--ink),#fff);box-shadow:inset 3px 0 0 light-dark(#0b5d57,var(--foam));font-weight:600}
+.site-list button.here.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.site-list button.on i{transform:scale(1.35);background:light-dark(#0b5d57,var(--foam))}
+.site-list button.here.on i{background:var(--accent)}
+.site-list button i{transition:transform var(--dur-2) var(--ease-out),background var(--dur-2)}
 
 /* ---------- publications ---------- */
 .pub-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:28px}
