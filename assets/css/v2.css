@@ -472,7 +472,8 @@ section:not(.on-screen) svg *,section:not(.on-screen) .ecard::after,section:not(
   }
 }
 /* motion switch (footer) */
-.motion-toggle{background:none;border:0;padding:0;color:var(--foam);text-decoration:underline;cursor:pointer;font:inherit}
+.motion-toggle{background:none;border:0;padding:0;min-height:24px;color:var(--foam);text-decoration:underline;cursor:pointer;font:inherit}
+#cdl dd a{display:inline-block;padding-block:2px;min-height:24px}
 .no-motion *,.no-motion *::before,.no-motion *::after{animation-play-state:paused!important}
 .no-motion .current-track{animation:none}
 
