@@ -1,7 +1,7 @@
 :root {
   --bg: #071d20; --panel: #0d2d31; --panel-2: #111a2d; --line: rgba(140,170,255,.13); --line-2: rgba(140,170,255,.26);
   --text: #e7ecf6; --muted: #8d98b0; --dim: #5c6680; --accent: #8fe0d5; --accent-ink: #06292d; --warn: #ffb547; --ok: #7fd99a; --bad: #ff8a80;
-  --font: 'Space Grotesk', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; --pixel: 'Silkscreen', monospace;
+  --font: 'Space Grotesk', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; --pixel: 'Space Grotesk', system-ui, sans-serif;
   color-scheme: dark;
 }
 [data-theme='light'] {

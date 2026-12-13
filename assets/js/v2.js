@@ -475,7 +475,7 @@
       const io = TOOL_IO[t.icon] || { in: [], out: [] };
       const shot = io.shot ? 'assets/shots/' + io.shot + '.jpg' : '';
       const media = shot
-        ? '<button class="t-shot" data-shot="' + esc(shot) + '" data-name="' + esc(t.name) + '" aria-label="Enlarge screenshot of ' + esc(t.name) + '"><img src="' + esc(shot) + '" alt="" loading="lazy" decoding="async" width="1280" height="800"><span class="zoom" aria-hidden="true">⤢</span></button>'
+        ? '<button class="t-shot" data-shot="' + esc(shot) + '" data-name="' + esc(t.name) + '" aria-label="Enlarge screenshot of ' + esc(t.name) + '"><img src="' + esc(shot.replace(/\.jpg$/, '-800.jpg')) + '" srcset="' + esc(shot.replace(/\.jpg$/, '-800.jpg')) + ' 800w, ' + esc(shot) + ' 1280w" sizes="(min-width: 1240px) 390px, (min-width: 760px) 45vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="800"><span class="zoom" aria-hidden="true">⤢</span></button>'
         : '<div class="t-shot none"><svg class="t-art" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">' + toolArt(t.icon) + '</svg><span>Screenshot coming soon</span></div>';
       return '<article class="tool" data-r data-g="' + esc(t.group) + '" style="--c:' + (ACC[t.accent] || ACC.teal) + ';--d:' + (i % 3) * 80 + 'ms;view-transition-name:tool-' + i + '">' + media +
         '<div class="t-top"><span>' + esc(t.group) + '</span><span class="badge' + (t.status === 'beta' ? ' beta' : '') + '">' + (t.status === 'beta' ? 'Beta' : t.status === 'soon' ? 'Soon' : 'Live') + '</span></div>' +
