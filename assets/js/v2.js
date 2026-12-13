@@ -118,14 +118,13 @@
     $('#links').insertAdjacentHTML('beforeend', list.map(([id, l]) => '<a href="#' + id + '" data-s="' + id + '">' + l + '</a>').join(''));
     $('#sheetLinks').innerHTML = list.map(([id, l], i) => '<a href="#' + id + '" style="--i:' + i + '">' + l + '</a>').join('');
     const nav = $('#nav'), pill = $('#pill'), btn = $('#menuBtn'), sheet = $('#sheet');
-  // light / dark switch in the header; the choice is kept for the next visit
+  // light / dark switch in the header; dark unless the visitor picked light before
   (() => {
     const b = $('#themeBtn'); if (!b) return;
-    const sys = matchMedia('(prefers-color-scheme: light)');
-    const cur = () => document.documentElement.dataset.theme || (sys.matches ? 'light' : 'dark');
+    const cur = () => document.documentElement.dataset.theme || 'dark';
     const paint = () => { const light = cur() === 'light'; b.classList.toggle('is-light', light); b.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); };
     b.addEventListener('click', () => { const next = cur() === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} paint(); });
-    sys.addEventListener('change', paint); paint();
+    paint();
   })();
 
     const setSheet = (open) => {
@@ -180,7 +179,6 @@
     const nm = $('#heroName');
     nm.innerHTML = '<span class="sr">' + esc(p.name) + '</span>' + words.map((w, i) => '<span class="ln" aria-hidden="true"><span style="--i:' + i + '">' + esc(w) + '</span></span>').join('');
     $('#heroBio').innerHTML = md(p.bio);
-    if (p.cvUrl) { const b = $('#cvBtn'); b.hidden = false; b.href = safeUrl(p.cvUrl); }
     const links = [{ label: 'Email', url: 'mailto:' + primaryEmail(), icon: 'mail' }].concat((D.links || []).filter((l) => l.url));
     $('#socials').innerHTML = links.map((l) => '<a href="' + esc(safeUrl(l.url)) + '"' + (l.icon === 'mail' ? '' : ' target="_blank" rel="noopener"') + '>' + svgI(ICONS[l.icon] || ICONS.link, 16) + '<span>' + esc(l.label) + '</span>' + (l.icon === 'mail' ? '' : NEW_TAB) + '</a>').join('');
     // "Now" card: current quest, its organisation and coordinates from the current study site
