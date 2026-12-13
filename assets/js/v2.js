@@ -465,7 +465,7 @@
     depend: [['g1', 'How the Dependability Analyzer works'], ['g2', 'Dependable maximum water level'], ['g3', '80% dependable low level, month by month'], ['1', 'In the tool: dependable maximum curve'], ['3', 'In the tool: minimum curve with its settings']],
     cn: [['g1', 'How the Composite CN Calculator works'], ['g2', 'Runoff from rainfall for different curve numbers'], ['g3', 'Composite CN per sub-catchment, AMC I to III'], ['2', 'In the tool: CN, runoff and volume per sub-catchment'], ['1', 'In the tool: the sheet pasted from Excel']],
     profile: [['g1', 'How River Profile Studio works'], ['g2', 'A surveyed cross-section'], ['g3', 'Thalweg along the reach'], ['1', 'In the tool: cross-section inspector'], ['2', 'In the tool: longitudinal profile with bank crests']],
-    catchment: [['g1', 'How Ababahika works, step by step'], ['g2', 'Slope classes per catchment'], ['g3', 'Drainage area behind each sluice'], ['1', 'In the tool: Polder 35/1, embankment, sluices and DEM'], ['2', 'In the tool: drainage lines inside the polder']],
+    catchment: [['g1', 'How Ababahika works, step by step'], ['g2', 'Slope classes per catchment'], ['g3', 'Drainage area behind each sluice'], ['1', 'In the tool: Polder 35/1, embankment, sluices and DEM'], ['3', 'In the tool: catchments coloured by slope, with statistics']],
     ml: [['g1', 'How Hydro ML Studio works, step by step'], ['g2', 'Observed against predicted discharge'], ['g3', 'What the model relies on'], ['2', 'In the tool: leaderboard of every model'], ['5', 'In the tool: feature importance']],
     dsbc: [['g1', 'How DSBC Studio works, step by step'], ['g2', 'Monsoon cycle before and after correction'], ['g3', 'Daily rainfall distribution after correction'], ['1', 'In the tool: calibration and test years'], ['3', 'In the tool: change in the climate signal, kept']],
   };
@@ -509,7 +509,7 @@
         ? '<div class="deck"><span class="prog" aria-hidden="true"></span>' +
           '<button class="dk-btn prev" data-step="-1" aria-label="Previous figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
           '<div class="dk-cards">' + list.map(([f, c], n) =>
-            '<figure class="dk-card" data-n="' + n + '"><img ' + (n < 3 ? 'src' : 'data-src') + '="' + figSrc(dir, f) + '" ' + (n < 3 ? 'srcset' : 'data-srcset') + '="' + figSrc(dir, f) + ' 800w, ' + figSrc(dir, f, 1) + ' 1600w" sizes="(min-width: 960px) 640px, 92vw" alt="' + esc(t.name + ': ' + c) + '" width="800" height="500" loading="lazy" decoding="async" draggable="false" /></figure>').join('') +
+            '<figure class="dk-card" data-n="' + n + '"><img ' + (n < 3 || n >= list.length - 2 ? 'src' : 'data-src') + '="' + figSrc(dir, f) + '" ' + (n < 3 || n >= list.length - 2 ? 'srcset' : 'data-srcset') + '="' + figSrc(dir, f) + ' 800w, ' + figSrc(dir, f, 1) + ' 1600w" sizes="(min-width: 960px) 640px, 92vw" alt="' + esc(t.name + ': ' + c) + '" width="800" height="500" loading="lazy" decoding="async" draggable="false" /></figure>').join('') +
           '<button class="dk-open" data-open aria-label="Enlarge this figure"></button></div>' +
           '<button class="dk-btn next" data-step="1" aria-label="Next figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
           '<div class="dk-bar"><span class="dk-n" aria-hidden="true"></span><p class="cap" aria-live="polite"></p>' +
@@ -527,16 +527,16 @@
         '</div></div>';
     }
 
-    // stack the deck around figure n: 0 is in front, 1 and 2 wait behind, the one just left slides away
+    // fan the deck around figure n: it sits in front, the next two wait on the right and the previous two on the left
     function view(n, quiet) {
       const cards = $$('.dk-card', pane), m = cards.length; if (!m) return;
       k = (n + m) % m;
       cards.forEach((c, j) => {
-        const pos = (j - k + m) % m;
-        c.dataset.pos = pos === 0 ? '0' : pos === 1 ? '1' : pos === 2 ? '2' : pos === m - 1 ? 'out' : 'far';
+        let d = (j - k + m) % m; if (d > m / 2) d -= m;   // signed distance: next ones to the right, previous to the left
+        c.dataset.pos = d === 0 ? '0' : Math.abs(d) <= 2 ? (d > 0 ? 'r' : 'l') + Math.abs(d) : 'far';
         const img = $('img', c);
-        if (pos <= 3 && img.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; }
-        c.setAttribute('aria-hidden', String(pos !== 0));
+        if (Math.abs(d) <= 2 && img.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; }
+        c.setAttribute('aria-hidden', String(d !== 0));
       });
       $$('.dots button', pane).forEach((d, j) => d.setAttribute('aria-pressed', String(j === k)));
       const cp = $('.cap', pane); cp.textContent = figs()[k][1];

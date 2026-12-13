@@ -41,7 +41,7 @@ pre{overflow-x:auto}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:8px;font-weight:600}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
-.hero :focus-visible,.numbers :focus-visible,.deep :focus-visible,.contact :focus-visible,.nav:not(.solid) :focus-visible,.sheet :focus-visible,.foot :focus-visible{outline-color:var(--accent)}
+.hero :focus-visible,.numbers :focus-visible,.deep :focus-visible,.contact :focus-visible,.nav :focus-visible,.sheet :focus-visible,.foot :focus-visible{outline-color:var(--accent)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 
 /* ---------- reveal ---------- */
@@ -61,7 +61,7 @@ pre{overflow-x:auto}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;height:64px;padding:0 clamp(16px,3vw,32px);color:#e9f6f4;transition:background var(--dur-3) var(--ease-out),box-shadow var(--dur-3),color var(--dur-3),transform var(--dur-3) var(--ease-out)}
-.nav.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav.solid{background:rgba(6,41,45,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);color:#e9f6f4;box-shadow:0 1px 0 rgba(143,224,213,.14)}
 .nav.hide{transform:translateY(-100%)}
 .nav:focus-within{transform:none}
 .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;flex:none}
@@ -75,9 +75,9 @@ pre{overflow-x:auto}
 .links a{position:relative;z-index:1;flex:none;padding:8px 12px;border-radius:999px;color:inherit;text-decoration:none;font-size:14.5px;font-weight:500;opacity:.78;transition:opacity var(--dur-1)}
 .links a:hover,.links a.on{opacity:1}
 .pill{position:absolute;top:0;left:0;height:100%;border-radius:999px;background:rgba(143,224,213,.18);transition:transform var(--dur-3) var(--ease-out),width var(--dur-3) var(--ease-out),opacity var(--dur-2);opacity:0}
-.nav.solid .pill{background:color-mix(in srgb,var(--river) 14%,transparent)}
-.theme{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(233,246,244,.35);background:none;color:inherit;cursor:pointer;transition:border-color var(--dur-2),background var(--dur-2)}
-.theme:hover{border-color:currentColor;background:rgba(233,246,244,.08)}
+.nav.solid .pill{background:rgba(143,224,213,.14)}
+.theme{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 38%,transparent);background:none;color:inherit;cursor:pointer;transition:border-color var(--dur-2),background var(--dur-2)}
+.theme:hover{border-color:currentColor;background:color-mix(in srgb,currentColor 10%,transparent)}
 .theme .moon{display:none}
 .theme.is-light .sun{display:none}.theme.is-light .moon{display:inline}
 .menu{display:none;margin-left:auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:none;cursor:pointer;font-weight:600}
@@ -267,18 +267,21 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .js .t-index.in .t-row{opacity:1;transform:none;transition:opacity var(--dur-3) var(--ease-out) var(--d),transform var(--dur-4) var(--ease-out) var(--d),background var(--dur-2),border-color var(--dur-2),box-shadow var(--dur-3)}
 .js .t-index.in .t-row:hover{transform:translateY(-2px)}
 .js .t-index[data-r].in{animation:none}
-/* the deck: one figure floats in front, the next two wait behind it */
-.deck{position:relative;padding:76px 96px 18px 64px;background:radial-gradient(80% 70% at 50% 45%,color-mix(in srgb,var(--c) 12%,transparent),transparent 75%)}
+/* the deck: one figure floats in front, the next two fan out to the right and the previous two to the left */
+.deck{position:relative;padding:48px 108px 22px;background:radial-gradient(80% 70% at 50% 45%,color-mix(in srgb,var(--c) 12%,transparent),transparent 75%)}
 .deck .prog{top:0}
 .dk-cards{position:relative;aspect-ratio:16/10;touch-action:pan-y}
 .dk-card{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;background:#0a2d31;border:1px solid rgba(143,224,213,.16);box-shadow:0 26px 50px -24px rgba(0,0,0,.85);transform-origin:50% 50%;transition:transform .55s var(--ease-out),opacity .45s var(--ease-out),filter .45s var(--ease-out)}
 .dk-card img{display:block;width:100%;height:100%;object-fit:cover;user-select:none}
 .dk-card[data-pos="0"]{z-index:3}
 .dk-card[data-pos="0"]>img{animation:float 6s ease-in-out infinite}
-.dk-card[data-pos="1"]{z-index:2;transform:translate(8%,-11%) scale(.92) rotate(2.4deg);filter:brightness(.62) saturate(.8)}
-.dk-card[data-pos="2"]{z-index:1;transform:translate(15%,-21%) scale(.84) rotate(4.8deg);filter:brightness(.42) saturate(.6)}
-.dk-card[data-pos="far"]{z-index:0;opacity:0;transform:translate(19%,-27%) scale(.78) rotate(6deg)}
-.dk-card[data-pos="out"]{z-index:4;opacity:0;transform:translate(-26%,4%) rotate(-7deg) scale(.96);pointer-events:none}
+.dk-card[data-pos="r1"],.dk-card[data-pos="l1"]{z-index:2;filter:brightness(.6) saturate(.8)}
+.dk-card[data-pos="r2"],.dk-card[data-pos="l2"]{z-index:1;filter:brightness(.4) saturate(.6)}
+.dk-card[data-pos="r1"]{transform:translate(10%,-5%) scale(.88) rotate(3deg)}
+.dk-card[data-pos="r2"]{transform:translate(19%,-9%) scale(.76) rotate(6deg)}
+.dk-card[data-pos="l1"]{transform:translate(-10%,-5%) scale(.88) rotate(-3deg)}
+.dk-card[data-pos="l2"]{transform:translate(-19%,-9%) scale(.76) rotate(-6deg)}
+.dk-card[data-pos="far"]{z-index:0;opacity:0;transform:translateY(-12%) scale(.7)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2%)}}
 .dk-open{position:absolute;inset:0;z-index:5;border:0;padding:0;background:none;cursor:zoom-in;border-radius:14px}
 .dk-open:focus-visible{outline:2px solid var(--foam);outline-offset:3px}
@@ -324,7 +327,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
   .t-row{flex:none;width:132px;min-height:86px;padding:12px;gap:10px;scroll-snap-align:start}
   .t-row b{font-size:14px}
   .t-row .t-logo{width:52px;height:22px}
-  .deck{padding:40px 40px 14px 12px}
+  .deck{padding:30px 34px 14px}
   .dk-btn{top:auto;bottom:-52px;margin:0;width:40px;height:40px}
   .dk-btn.prev{left:auto;right:58px}.dk-btn.next{right:12px}
   .dk-bar{min-height:56px;padding-right:112px}.dk-bar .dots{display:none}
