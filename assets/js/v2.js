@@ -685,8 +685,7 @@
         '<circle class="halo" r="15"/><circle class="ring" r="8"/><circle class="core" r="6"/></g></g>';
     }).join('');
     svg.innerHTML = '<path class="land" d="' + BD_PATH + '"/>' + rivers + flows +
-      '<text class="mlab big" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" text-anchor="middle">Bay of Bengal</text>' + pins +
-      '<g class="mtag" aria-hidden="true"><rect rx="7" height="24"/><text y="16.5"></text></g>';
+      '<text class="mlab big" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" text-anchor="middle">Bay of Bengal</text>' + pins;
 
     const num = (i) => String(i + 1).padStart(2, '0');
     const sel0 = Math.max(0, sites.findIndex((s) => s.current));
@@ -700,24 +699,6 @@
         '<p class="m"><span>' + esc([s.org, s.year].filter(Boolean).join(' · ')) + '</span><span>' + Number(s.lat).toFixed(2) + '°N, ' + Number(s.lon).toFixed(2) + '°E</span></p>';
       $$('[data-i]', $('#map')).forEach((el) => { el.classList.toggle('on', +el.dataset.i === i); if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', String(+el.dataset.i === i)); });
       svg.classList.add('picked');
-      tagAt(i);
-    }
-    // the selected site's name sits beside its pin, on whichever side has room
-    function tagAt(i) {
-      const tag = $('.mtag', svg); if (!tag) return;
-      const s = sites[i], [x, y] = proj(s.lon, s.lat), tx = $('text', tag), rc = $('rect', tag);
-      tx.textContent = s.name.replace(/\s*\(.*\)\s*$/, '');
-      let w = 0; try { w = tx.getComputedTextLength(); } catch (e) { /* not laid out yet */ }
-      if (!w) w = tx.textContent.length * 6.6;
-      const W = w + 20;
-      let gx = x + 16, gy = y - 12;
-      if (gx + W > 396) gx = x - 16 - W;
-      // too long for either side: centre it above the pin (below it near the top edge)
-      if (gx < 4) { gx = Math.min(Math.max(x - W / 2, 4), 396 - W); gy = y > 48 ? y - 40 : y + 16; }
-      gy = Math.min(Math.max(gy, 4), 452);
-      rc.setAttribute('width', W.toFixed(1)); tx.setAttribute('x', '10');
-      tag.setAttribute('transform', 'translate(' + gx.toFixed(1) + ' ' + gy.toFixed(1) + ')');
-      tag.classList.toggle('here', !!s.current);
     }
     const idx = (e) => { const el = e.target.closest('[data-i]'); return el ? +el.dataset.i : -1; };
     const stopTour = () => { if (!touched) card.setAttribute('aria-live', 'polite'); touched = true; clearInterval(tour); };
@@ -744,16 +725,17 @@
   // ------------------------------------------------------------ publications
   const state = { type: 'all', q: '' };
   function renderPubTabs() {
-    const pubs = D.publications || [];
+    // only published papers are listed; accepted, in-revision and preprint entries stay in the data for later
+    const pubs = (D.publications || []).filter((p) => p.status === 'published');
     const types = [['all', 'All', pubs.length], ['journal', 'Journal', pubs.filter((p) => p.type === 'journal').length], ['conference', 'Conference', pubs.filter((p) => p.type === 'conference').length]];
     $('#pubTypes').innerHTML = types.map(([k, l, n]) => '<button data-t="' + k + '" aria-pressed="' + (state.type === k) + '">' + l + '<em>' + n + '</em></button>').join('');
-    const pub = pubs.filter((p) => p.status === 'published').length;
-    $('#pubNote').textContent = pub + ' published' + (pubs.length > pub ? ', and ' + (pubs.length - pub) + ' accepted, in revision or in preprint.' : '.');
+    $('#pubNote').textContent = pubs.length + (pubs.length === 1 ? ' published paper.' : ' published papers.');
   }
   function renderPubs() {
     const q = state.q.toLowerCase();
     const self = D.profile.name.toLowerCase();
     const list = (D.publications || []).map((p, i) => Object.assign({ _i: i }, p))
+      .filter((p) => p.status === 'published')
       .filter((p) => state.type === 'all' || p.type === state.type)
       .filter((p) => !q || [p.title, p.venue, p.authors.join(' '), (p.tags || []).join(' '), p.year].join(' ').toLowerCase().includes(q));
     const el = $('#pubs');

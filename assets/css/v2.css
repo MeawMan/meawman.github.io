@@ -56,7 +56,7 @@ pre{overflow-x:auto}
 .btn:disabled,.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.ghost{border-color:transparent;background:rgba(143,224,213,.12)}
-.btn .rip{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.25;pointer-events:none;animation:rip var(--dur-4) var(--ease-out) forwards}
+.btn .rip,.launch .rip{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.25;pointer-events:none;animation:rip var(--dur-4) var(--ease-out) forwards}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 
 /* ---------- nav ---------- */
@@ -376,6 +376,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .launch:hover{transform:translateY(-2px);box-shadow:var(--glow)}
 .launch:hover .ar{transform:translateX(4px)}
 .launch:active{transform:none}
+.launch{position:relative;overflow:hidden;isolation:isolate}
 .t-acts{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:flex-end}
 
 /* ---------- map ---------- */
@@ -400,7 +401,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .pin.here .ring{stroke:#d19a10}
 .pin .ring{transform-box:fill-box;transform-origin:center}
 .pin.on .ring{animation:ring 2.2s var(--ease) infinite}
-/* the chosen site: bright core, soft halo, a ripple and its name; the others step back */
+/* the chosen site: bright core, soft halo and a ripple; the others step back */
 .pin .halo{fill:var(--foam);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity var(--dur-2),transform var(--dur-3) var(--ease-out)}
 .pin.on .halo{opacity:.18;transform:none}
 .pin.on .ring{stroke:var(--foam)}.pin.here.on .ring{stroke:var(--accent)}
@@ -409,12 +410,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .pin.on:not(.here) .ring{stroke:light-dark(#0b5d57,var(--foam))}
 #bd .pin{transition:opacity var(--dur-2)}
 #bd.picked .pin:not(.on):not(:hover) circle.core{opacity:.55}
-.mtag{pointer-events:none;transition:transform var(--dur-3) var(--ease-out),opacity var(--dur-2)}
-.js #bd:not(.drawn) .mtag{opacity:0}
-.mtag rect{fill:var(--deep);stroke:var(--foam);stroke-width:1}
-.mtag.here rect{stroke:var(--accent)}
-.mtag text{font:600 12px var(--body);fill:#e9f6f4}
-@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.js #bd:not(.drawn) @keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .pin.on circle.core,.pin:hover circle.core,.pin:focus-visible circle.core{transform:scale(1.5)}
 .js #bd .pin{opacity:0;transform:translateY(-12px);transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-4) var(--ease-spring);transition-delay:var(--td)}
 .js #bd.drawn .pin{opacity:1;transform:none}
