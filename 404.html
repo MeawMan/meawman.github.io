@@ -32,6 +32,7 @@
     @keyframes swell { to { transform: translate3d(-50%, 0, 0); } }
     @keyframes rise { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+      .tools-note a { color: var(--accent); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -39,7 +40,9 @@
     <p class="code" aria-hidden="true">404</p>
     <h1>This river ran dry</h1>
     <p>The page you were looking for isn’t here. It may have moved, or the link may be mistyped.</p>
+    <p class="tools-note" id="toolsNote" hidden>Looking for one of my tools? They now live on a members-only site: <a href="https://meawman-tools.web.app/">sign in or request access</a>.</p>
     <a class="btn" href="/">Back to the portfolio</a>
+    <script>if(/^\/tools\//.test(location.pathname))document.getElementById('toolsNote').hidden=false</script>
   </main>
   <div class="tide" aria-hidden="true"><i></i><i></i></div>
 </body>
