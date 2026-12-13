@@ -328,6 +328,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .land{fill:light-dark(#dcebe6,#123a3d);stroke:light-dark(#9fbfb8,#2b5a5d);stroke-width:1.2}
 .chars{fill:light-dark(#cfe3dc,#0f3336)}
 .riv{fill:none;stroke:light-dark(#3f9fb0,#3fb3b4);stroke-linecap:round;stroke-linejoin:round}
+.riv.minor{stroke-opacity:.7}
 .js #bd .riv.flow{opacity:0;transition:opacity .8s 1.6s}.js #bd.drawn .riv.flow{opacity:1}
 .riv.flow{stroke:#fff;stroke-opacity:.85;stroke-dasharray:2 14;animation:rflow 1.6s linear infinite}
 @keyframes rflow{to{stroke-dashoffset:-16}}
