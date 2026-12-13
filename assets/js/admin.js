@@ -67,6 +67,7 @@
     { key: 'settings', label: 'Site settings', kind: 'object', help: 'Turn sections and effects on or off.',
       fields: [f('showPhone', 'Show phone number publicly', 'checkbox'), f('showUnpublished', 'Show accepted / in-revision / preprint papers (off = published only)', 'checkbox'), f('bootScreen', 'Show boot animation on first visit', 'checkbox'),
         f('flowBackground', 'Animated flow background', 'checkbox'),
+        f('toolsSiteUrl', 'Tools site address (Request access buttons open its request page; leave empty to send an email instead)'),
         f('sections', 'Visible sections', 'flags', ['about', 'tools', 'experience', 'map', 'research', 'skills', 'education', 'leadership', 'references', 'contact'])] },
     { key: 'meta', label: 'SEO', kind: 'object', help: 'Browser tab title and search-engine description.',
       fields: [f('title', 'Page title'), f('description', 'Meta description', 'textarea'), f('siteUrl', 'Public site URL'), f('updated', 'Last updated', 'date')] },

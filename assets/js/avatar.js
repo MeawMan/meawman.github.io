@@ -1,6 +1,6 @@
 /* =====================================================================
    PixelAvatar — hand-drawn 56×64 pixel portrait of Joy (proportions traced
-   from his photos: long face, swept-up quiff with short faded sides,
+   from Joy's photos: long face, swept-up quiff with short faded sides,
    thick brows over deep-set eyes, thin moustache, short neat beard).
 
    Interactive: head + eyes follow the cursor, blinks, breathes, reacts to
@@ -24,7 +24,7 @@
     W: '#efe9e1', E: '#24150e',                                      // eyes
     M: '#211715', m: '#4b3427',                                      // beard, stubble edge
     R: '#6e3a30', r: '#8d5040',                                      // lips
-    J: '#1f2b47', j: '#151d33', T: '#34446c', X: '#17171c', x: '#2e2e38', o: '#3c3c47', k: '#0b1020', b: '#0b0e18', // navy suit
+    J: '#0f4a4f', j: '#0a3539', T: '#1f6b70', X: '#17171c', x: '#2e2e38', o: '#3c3c47', k: '#06292d', b: '#071d20', // deep-teal suit (water palette)
   };
 
   // Face, left half (28 cols) mirrored around the centre.
@@ -244,6 +244,7 @@
     this.react(pick[0], 1400);
     this.say(pick[1]);
   };
+  PixelAvatar.prototype.setMotion = function (still) { this.reduced = still || matchMedia('(prefers-reduced-motion: reduce)').matches; };
   PixelAvatar.prototype.setReading = function (on) { this.reading = on; if (on) this.lastActive = performance.now(); };
 
   PixelAvatar.prototype.say = function (text) {
@@ -424,7 +425,7 @@
     // Sleepy Zs drifting up
     if (ex === 'sleep' && !this.reduced) {
       if (!this._zt || now - this._zt > 1100) { this._zt = now; this.zs.push({ x: fx + 40, y: oy + 8, born: now }); }
-      const zc = this.mini ? '#9fb3d9' : '#cfe3ff';
+      const zc = this.mini ? '#8fe0d5' : '#cfe3ff';
       this.zs = this.zs.filter((z) => {
         const a = (now - z.born) / 2600;
         if (a > 1) return false;
@@ -437,7 +438,7 @@
 
   PixelAvatar.prototype.loop = function (now) {
     requestAnimationFrame(this.loop);
-    if (document.hidden) return;
+    if (document.hidden || this.paused) return;
     if (now - this.lastFrame < 33) return; // ~30fps, retro feel
     this.lastFrame = now;
     const t = now - this.t0;

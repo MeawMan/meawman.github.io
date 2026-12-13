@@ -269,7 +269,7 @@
       for (let j = 0; j < n; j++) {
         const v = o.matrix[i][j], a = isFinite(v) ? Math.min(1, Math.abs(v)) : 0;
         g += '<rect x="' + (lw + j * cell) + '" y="' + i * cell + '" width="' + (cell - 1) + '" height="' + (cell - 1) + '" rx="2" fill="' + (v >= 0 ? pos : neg) + '" opacity="' + (0.08 + a * 0.85).toFixed(2) + '"><title>' + esc(o.labels[i] + ' × ' + o.labels[j]) + ': r = ' + (isFinite(v) ? v.toFixed(2) : '—') + '</title></rect>';
-        if (cell >= 30) g += '<text x="' + (lw + j * cell + cell / 2) + '" y="' + (i * cell + cell / 2 + 4) + '" text-anchor="middle" font-size="9" fill="' + (a > 0.55 ? '#06080f' : dim) + '">' + (isFinite(v) ? v.toFixed(2) : '') + '</text>';
+        if (cell >= 30) g += '<text x="' + (lw + j * cell + cell / 2) + '" y="' + (i * cell + cell / 2 + 4) + '" text-anchor="middle" font-size="9" fill="' + (a > 0.55 ? '#071d20' : dim) + '">' + (isFinite(v) ? v.toFixed(2) : '') + '</text>';
       }
     }
     svg.setAttribute('height', lw + n * cell);

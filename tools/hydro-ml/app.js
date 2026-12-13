@@ -214,7 +214,7 @@
     },
   };
   const ORDER = ['persist', 'clim', 'linear', 'knn', 'svr', 'tree', 'forest', 'extra', 'gbm', 'mlp'];
-  const colorOf = (type) => css(CAT[type].color, '#5be7ff');
+  const colorOf = (type) => css(CAT[type].color, '#8fe0d5');
 
   // ================================================================ state
   const defaults = () => ({

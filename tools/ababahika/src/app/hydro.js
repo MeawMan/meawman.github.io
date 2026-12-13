@@ -31,7 +31,7 @@ function sel(list, val, onch, none) {
   return h('select', { on: { change: (e) => { onch(e.target.value); render(); } } }, [none ? h('option', { value: '' }, none) : null, ...list.map((l) => h('option', { value: l.id, selected: l.id === val }, l.name))]);
 }
 const f = (label, el, hint) => h('label.f', label, el, hint ? h('span.hint', hint) : null);
-const drawBtn = (kind, name, prefix, key) => h('button', { type: 'button', 'data-draw': key, title: `Draw on the map`, on: { click: async () => { const L = await app.startDraw(kind, name, { prefix, sym: kind === 'Point' ? { fill: '#ff6b8b', stroke: '#ffffff' } : { stroke: '#c46a2b', width: 3 } }); P[key] = L.id; render(); } } }, '✎ Draw');
+const drawBtn = (kind, name, prefix, key) => h('button', { type: 'button', 'data-draw': key, title: `Draw on the map`, on: { click: async () => { const L = await app.startDraw(kind, name, { prefix, sym: kind === 'Point' ? { fill: '#ff8a80', stroke: '#ffffff' } : { stroke: '#c46a2b', width: 3 } }); P[key] = L.id; render(); } } }, '✎ Draw');
 
 function render() {
   const pane = $('#pane-hydro'); pane.innerHTML = '';

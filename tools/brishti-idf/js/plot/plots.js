@@ -25,7 +25,7 @@ export function tColors(n) {
 }
 /** Categorical palette (stations, methods). */
 /** Categorical palette (stations, methods), matching the portfolio's accents. */
-export function catColors() { return isDark() ? ['#5be7ff', '#ffc857', '#ff6b8b', '#9dff6b', '#b79cff', '#ff8f6b', '#6db7ff'] : ['#0786ad', '#b86200', '#c0264d', '#2c8a22', '#6d4fd6', '#d4572f', '#2563c9']; }
+export function catColors() { return isDark() ? ['#8fe0d5', '#f2c14e', '#ff8a80', '#7fd99a', '#b79cff', '#ff8f6b', '#6db7ff'] : ['#0f6e72', '#8a5a00', '#b3261e', '#1d7a3a', '#6d4fd6', '#d4572f', '#2563c9']; }
 const fontFamily = () => getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif';
 export function isDark() {
   const t = (renderRoot || document.documentElement).getAttribute('data-theme');

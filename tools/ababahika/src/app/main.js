@@ -207,7 +207,7 @@ function vectorStyle(L, f) {
   const st = new Style({
     fill: new Fill({ color: fillC }), stroke,
     image: new CircleStyle({ radius: 5, fill: new Fill({ color: s.fill }), stroke: new Stroke({ color: '#fff', width: 1.2 }) }),
-    text: label ? new Text({ text: label, font: '600 12px "Space Grotesk", system-ui, sans-serif', overflow: true, fill: new Fill({ color: root.dataset.theme === 'dark' ? '#eef3fb' : '#0b1222' }), stroke: new Stroke({ color: root.dataset.theme === 'dark' ? 'rgba(6,8,15,.85)' : 'rgba(255,255,255,.9)', width: 3 }) }) : undefined,
+    text: label ? new Text({ text: label, font: '600 12px "Space Grotesk", system-ui, sans-serif', overflow: true, fill: new Fill({ color: root.dataset.theme === 'dark' ? '#e9f6f4' : '#0c2427' }), stroke: new Stroke({ color: root.dataset.theme === 'dark' ? 'rgba(6,8,15,.85)' : 'rgba(255,255,255,.9)', width: 3 }) }) : undefined,
   });
   styleCache.set(key, st); return st;
 }

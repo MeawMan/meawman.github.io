@@ -5,32 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found · Mahfujur Rahman Joy</title>
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#06292d" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
   <style>
-    :root { --bg: #06080f; --fg: #c9d3e6; --strong: #f2f5fb; --dim: #7d8aa5; --accent: #5ee7ff; --line: #1c2333; }
-    @media (prefers-color-scheme: light) { :root { --bg: #f5f7fb; --fg: #2a3347; --strong: #0b1020; --dim: #5d6a85; --accent: #0a84a8; --line: #d8deea; } }
+    @font-face { font-family: 'Space Grotesk'; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/space-grotesk-var.woff2') format('woff2'); }
+    :root { --deep: #06292d; --river: #0f6e72; --foam: #8fe0d5; --accent: #f2c14e; --accent-ink: #2a1d00; --on-deep: #e9f6f4; --on-deep-2: #c9dfdc; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); color: var(--fg); font: 16px/1.6 'Space Grotesk', system-ui, sans-serif; }
-    main { max-width: 480px; text-align: center; }
-    .code { font: 700 64px 'Silkscreen', monospace; color: var(--accent); margin: 0; letter-spacing: .04em; }
-    h1 { color: var(--strong); font-size: 24px; margin: 8px 0; }
-    p { color: var(--dim); margin: 0 0 24px; }
-    .log { font: 13px 'JetBrains Mono', monospace; color: var(--dim); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-align: left; margin-bottom: 24px; }
-    .log b { color: var(--accent); font-weight: 400; }
-    a.btn { display: inline-block; padding: 11px 20px; border-radius: 10px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
-    a.btn:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; overflow: hidden;
+      background: radial-gradient(120% 140% at 10% 0%, var(--river) 0%, var(--deep) 65%); color: var(--on-deep); font: 16px/1.6 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
+    main { position: relative; max-width: 520px; text-align: center; animation: rise .8s cubic-bezier(.22, 1, .36, 1) backwards; }
+    .code { margin: 0; font-size: clamp(88px, 20vw, 150px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: transparent;
+      background: linear-gradient(180deg, var(--foam) 0 52%, var(--river) 52% 100%); -webkit-background-clip: text; background-clip: text; }
+    h1 { margin: 10px 0 8px; font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+    p { margin: 0 0 26px; color: var(--on-deep-2); }
+    a.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+      transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s; }
+    a.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -12px rgba(242, 193, 78, .7); }
+    a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .tide { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; }
+    .tide i { position: absolute; inset: 0 auto 0 0; width: 200%; background: rgba(143, 224, 213, .08);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V60C240 36 480 84 720 60S1200 36 1440 60V120Z'/%3E%3C/svg%3E") 0 0/50% 100% repeat-x;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V60C240 36 480 84 720 60S1200 36 1440 60V120Z'/%3E%3C/svg%3E") 0 0/50% 100% repeat-x;
+      animation: swell 18s linear infinite; }
+    .tide i:nth-child(2) { top: 20px; background: rgba(143, 224, 213, .06); animation-duration: 26s; animation-direction: reverse; }
+    @keyframes swell { to { transform: translate3d(-50%, 0, 0); } }
+    @keyframes rise { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <main>
-    <p class="code">404</p>
+    <p class="code" aria-hidden="true">404</p>
     <h1>This river ran dry</h1>
     <p>The page you were looking for isn’t here. It may have moved, or the link may be mistyped.</p>
-    <div class="log"><b>&gt;</b> locate page<br /><b>&gt;</b> 0 results · try the homepage</div>
     <a class="btn" href="/">Back to the portfolio</a>
   </main>
+  <div class="tide" aria-hidden="true"><i></i><i></i></div>
 </body>
 </html>

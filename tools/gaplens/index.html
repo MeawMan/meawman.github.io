@@ -13,7 +13,7 @@
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/tool-shell.css">
 <script>
   (function () {
@@ -33,21 +33,21 @@
 /* Colours follow the portfolio theme toggle (html[data-theme]); GapLens keeps its blue observed / orange filled pair */
 html[data-theme='light']{
   --display:"Space Grotesk",system-ui,sans-serif;
-  --paper:#f2f4f9;--sheet:#ffffff;--ink:#0b1222;--mute:#5b6782;--rule:#dbe2ee;--grid:#e6ebf3;--soft:#eef2f8;
-  --obs:#1f5f94;--fill:#c4571a;--gap-rgb:84,100,128;--hot-rgb:31,95,148;
-  --acc:#0b1222;--acc-fg:#f2f4f9;--ok:#2c8a22;--warn:#b86200;--bad:#c0264d;--focus:#0786ad;
+  --paper:#f4f9f8;--sheet:#ffffff;--ink:#0c2427;--mute:#4b6568;--rule:#d3e3e0;--grid:#e3eeeb;--soft:#eef6f4;
+  --obs:#1f5f94;--fill:#c4571a;--gap-rgb:75,101,104;--hot-rgb:15,110,114;
+  --acc:#0f6e72;--acc-fg:#ffffff;--ok:#1d7a3a;--warn:#8a5a00;--bad:#b3261e;--focus:#0f6e72;
 }
 html[data-theme='dark']{
   --display:"Space Grotesk",system-ui,sans-serif;
-  --paper:#080b14;--sheet:#0d1322;--ink:#eef3fb;--mute:#8592ab;--rule:#1d2a44;--grid:#16213a;--soft:#121b2f;
-  --obs:#74b3e8;--fill:#f2a154;--gap-rgb:140,160,190;--hot-rgb:116,179,232;
-  --acc:#5be7ff;--acc-fg:#04141a;--ok:#9dff6b;--warn:#ffc857;--bad:#ff6b8b;--focus:#5be7ff;
+  --paper:#071d20;--sheet:#0d2d31;--ink:#e9f6f4;--mute:#9cb8b5;--rule:#1a3d41;--grid:#123336;--soft:#0a2528;
+  --obs:#74b3e8;--fill:#f2a154;--gap-rgb:156,184,181;--hot-rgb:143,224,213;
+  --acc:#8fe0d5;--acc-fg:#06292d;--ok:#7fd99a;--warn:#f2c14e;--bad:#ff8a80;--focus:#f2c14e;
 }
 /* undo the parts of tool-shell.css meant for the other tools */
 html[data-theme] body{background:var(--paper)}
 html[data-theme] .app{max-width:none;padding-block:0}
-html[data-theme] .card{border-radius:0;box-shadow:none}
-html[data-theme] .btn{border-radius:4px}
+html[data-theme] .card{border-radius:14px;box-shadow:none}
+html[data-theme] .btn{border-radius:999px}
 html[data-theme] .brand b{font:inherit;letter-spacing:normal}
 html[data-theme] tbody tr:hover td{background:rgba(var(--gap-rgb),.07)}
 html[data-theme] td{border-bottom-color:var(--rule)}

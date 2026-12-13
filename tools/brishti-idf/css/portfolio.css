@@ -5,21 +5,21 @@
    The header rules are repeated here so the tool still looks right when served on its own. */
 
 :root[data-theme="dark"] {
-  --ground: #06080f; --surface: #0d1322; --ink: #eef3fb; --ink-2: #a7b3cb;
-  --rule: #24334f; --rule-soft: #141e33;
-  --teal: #5be7ff; --teal-soft: rgba(91, 231, 255, .12);
-  --silt: #ffc857; --silt-soft: rgba(255, 200, 87, .08);
-  --red: #ff6b8b; --red-soft: rgba(255, 107, 139, .1); --focus: #5be7ff;
-  --panel: #0d1322; --line2: #2a3a5c; --strong: #eef3fb; --dim: #8592ab; --accent: #5be7ff;
+  --ground: #071d20; --surface: #0d2d31; --ink: #e9f6f4; --ink-2: #a9c9c5;
+  --rule: #1f4549; --rule-soft: #141e33;
+  --teal: #8fe0d5; --teal-soft: rgba(143, 224, 213, .12);
+  --silt: #f2c14e; --silt-soft: rgba(255, 200, 87, .08);
+  --red: #ff8a80; --red-soft: rgba(255, 107, 139, .1); --focus: #8fe0d5;
+  --panel: #0d2d31; --line2: #2b5a5d; --strong: #e9f6f4; --dim: #9cb8b5; --accent: #8fe0d5;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --ground: #f2f4f9; --surface: #ffffff; --ink: #0b1222; --ink-2: #4a5672;
-  --rule: #d3dbe8; --rule-soft: #e9eef6;
-  --teal: #0786ad; --teal-soft: #dff1f7;
+  --ground: #f4f9f8; --surface: #ffffff; --ink: #0c2427; --ink-2: #4b6568;
+  --rule: #d3e3e0; --rule-soft: #e9eef6;
+  --teal: #0f6e72; --teal-soft: #e1f1ee;
   --silt: #8a4b00; --silt-soft: #fff4e3;
-  --red: #c0264d; --red-soft: #fdeef2; --focus: #0786ad;
-  --panel: #ffffff; --line2: #c5cfe0; --strong: #0b1222; --dim: #5b6782; --accent: #0786ad;
+  --red: #b3261e; --red-soft: #fdeeec; --focus: #0f6e72;
+  --panel: #ffffff; --line2: #b4ccc8; --strong: #0c2427; --dim: #4b6568; --accent: #0f6e72;
   color-scheme: light;
 }
 :root {
@@ -52,8 +52,8 @@ html[data-theme] .app { max-width: none; padding-block: 0; } /* undo tool-shell'
 .ts-btn:hover { border-color: var(--teal); color: var(--teal); }
 .ts-btn.icon { width: 34px; padding: 0; }
 :root[data-theme="light"] .i-moon, :root[data-theme="dark"] .i-sun { display: none; }
-.ts-privacy { font: 12px var(--mono); color: #2c8a22; border: 1px solid color-mix(in srgb, #2c8a22 40%, transparent); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-:root[data-theme="dark"] .ts-privacy { color: #9dff6b; border-color: rgba(157, 255, 107, .4); }
+.ts-privacy { font: 12px var(--mono); color: #1d7a3a; border: 1px solid color-mix(in srgb, #1d7a3a 40%, transparent); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+:root[data-theme="dark"] .ts-privacy { color: #7fd99a; border-color: rgba(157, 255, 107, .4); }
 
 /* ---- frame under the header ---- */
 .rail { top: var(--bar-h); height: calc(100vh - var(--bar-h)); background: color-mix(in srgb, var(--ground) 70%, transparent); }
@@ -112,8 +112,8 @@ h4 { margin: 1rem 0 .3rem; font-size: .9375rem; }
 
 /* Off-screen host for report figures: always the light palette, white plates (see plots.setRenderRoot). */
 .report-figures {
-  --ground: #ffffff; --surface: #ffffff; --ink: #0b1222; --ink-2: #4a5672; --rule: #c5cfe0; --rule-soft: #e6ebf3;
-  --teal: #0786ad; --teal-soft: #dff1f7; --silt: #8a4b00; --silt-soft: #fff4e3; --red: #c0264d; --red-soft: #fdeef2;
+  --ground: #ffffff; --surface: #ffffff; --ink: #0c2427; --ink-2: #4b6568; --rule: #b4ccc8; --rule-soft: #e3eeeb;
+  --teal: #0f6e72; --teal-soft: #e1f1ee; --silt: #8a4b00; --silt-soft: #fff4e3; --red: #b3261e; --red-soft: #fdeeec;
 }
 
 /* ---- fuller rail: step descriptions and the project card (see app.js renderStatus) ---- */
