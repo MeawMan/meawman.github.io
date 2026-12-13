@@ -3,19 +3,19 @@
    for both themes, uses the portfolio fonts, adds the portfolio header and places the gauge-staff rail under it.
    Header rules are repeated here so the tool still looks right when served on its own. */
 :root[data-theme="dark"] {
-  --paper: #06080f; --sheet: #0d1322; --ink: #eef3fb; --muted: #a7b3cb; --grid: #24334f;
-  --river: #5be7ff; --river-soft: rgba(91, 231, 255, .12);
-  --danger: #ff6b8b; --danger-soft: rgba(255, 107, 139, .1); --caution: #ffc857; --caution-soft: rgba(255, 200, 87, .08);
-  --ok: #9dff6b; --ok-soft: rgba(157, 255, 107, .08); --plot-bg: #0d1322;
-  --panel: #0d1322; --line2: #2a3a5c; --strong: #eef3fb; --dim: #8592ab; --accent: #5be7ff;
+  --paper: #071d20; --sheet: #0d2d31; --ink: #e9f6f4; --muted: #a9c9c5; --grid: #1f4549;
+  --river: #8fe0d5; --river-soft: rgba(143, 224, 213, .12);
+  --danger: #ff8a80; --danger-soft: rgba(255, 138, 128, .1); --caution: #f2c14e; --caution-soft: rgba(242, 193, 78, .1);
+  --ok: #7fd99a; --ok-soft: rgba(127, 217, 154, .1); --plot-bg: #0d2d31;
+  --panel: #0d2d31; --line2: #2b5a5d; --strong: #e9f6f4; --dim: #9cb8b5; --accent: #8fe0d5;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --paper: #f2f4f9; --sheet: #ffffff; --ink: #0b1222; --muted: #4a5672; --grid: #d3dbe8;
-  --river: #0786ad; --river-soft: #dff1f7;
-  --danger: #c0264d; --danger-soft: #fdeef2; --caution: #8a4b00; --caution-soft: #fff4e3;
-  --ok: #2c8a22; --ok-soft: #e8f6e5; --plot-bg: #ffffff;
-  --panel: #ffffff; --line2: #c5cfe0; --strong: #0b1222; --dim: #5b6782; --accent: #0786ad;
+  --paper: #f4f9f8; --sheet: #ffffff; --ink: #0c2427; --muted: #4b6568; --grid: #d3e3e0;
+  --river: #0f6e72; --river-soft: #e1f1ee;
+  --danger: #b3261e; --danger-soft: #fdeeec; --caution: #8a5a00; --caution-soft: #fff4dc;
+  --ok: #1d7a3a; --ok-soft: #e6f5ea; --plot-bg: #ffffff;
+  --panel: #ffffff; --line2: #b4ccc8; --strong: #0c2427; --dim: #4b6568; --accent: #0f6e72;
   color-scheme: light;
 }
 :root {
@@ -23,7 +23,7 @@
   --font-gauge: 'Space Grotesk', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --bar-h: 55px;
-  --radius-control: 8px; --radius-sheet: 12px;
+  --radius-control: 999px; --radius-sheet: 14px;
 }
 html[data-theme] .app { max-width: none; padding-block: 0; } /* undo tool-shell's width cap */
 
@@ -32,18 +32,19 @@ html[data-theme] .app { max-width: none; padding-block: 0; } /* undo tool-shell'
   padding: 10px 20px; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--grid); font-family: var(--font-body); }
 .ts-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.ts-logo { display: block; flex: none; border-radius: 9px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--river) 55%, transparent); }
-.ts-logo img { display: block; width: 34px; height: 34px; border-radius: 9px; image-rendering: pixelated; }
+.ts-logo { display: block; flex: none; border-radius: 9px; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.ts-logo:hover { transform: rotate(-6deg) scale(1.08); }
+.ts-logo img { display: block; width: 34px; height: 34px; border-radius: 9px; }
 .ts-crumb { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; }
 .ts-crumb a { color: var(--muted); text-decoration: none; }
 .ts-crumb a:hover { color: var(--river); }
 .ts-crumb b { color: var(--ink); font-weight: 700; }
 .ts-crumb em { font-style: normal; color: var(--ink); font-weight: 600; }
 .ts-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.ts-btn { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grid);
-  background: var(--sheet); color: var(--ink); font: 500 13px var(--font-body); text-decoration: none; cursor: pointer; }
-.ts-btn:hover { border-color: var(--river); color: var(--river); }
-.ts-btn.icon { width: 34px; padding: 0; }
+.ts-btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--grid);
+  background: var(--sheet); color: var(--ink); font: 500 13.5px var(--font-body); text-decoration: none; cursor: pointer; transition: border-color .15s, color .15s, transform .25s cubic-bezier(.22, 1, .36, 1); }
+.ts-btn:hover { border-color: var(--river); color: var(--river); transform: translateY(-1px); }
+.ts-btn.icon { width: 36px; padding: 0; }
 :root[data-theme="light"] .i-moon, :root[data-theme="dark"] .i-sun { display: none; }
 .ts-privacy { font: 12px var(--mono); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); padding: 4px 10px; border-radius: 999px; }
 

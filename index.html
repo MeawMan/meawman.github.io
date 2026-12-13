@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mahfujur Rahman Joy — Water Resources Engineer & Researcher</title>
   <meta name="claude:search" content="A personal portfolio website for a water resources engineer and researcher, redesigned around flowing rivers. It opens on an animated river-channel hero, then scrolls through work, education, hydrology tools shown with screenshots and an access request, a map of study sites, publications with citation export, skills and contact. Deep river-teal and mustard colours, scroll-driven animation; a personal homepage or academic CV site." />
-  <meta name="description" content="Portfolio of Mahfujur Rahman Joy: Research Consultant at CEGIS, M.Sc. (WRD) candidate at BUET. Hydrodynamic modeling, GIS & remote sensing, CMIP6 downscaling and machine learning for floods and droughts." />
+  <meta name="description" content="Research Consultant at CEGIS and M.Sc. (WRD) candidate at BUET: hydrodynamic modeling, GIS & remote sensing, CMIP6 and machine learning for floods and droughts." />
   <meta name="author" content="Mahfujur Rahman Joy" />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://meawman.github.io/" />
@@ -13,6 +13,9 @@
   <meta property="og:title" content="Mahfujur Rahman Joy — Water Resources Engineer & Researcher" />
   <meta property="og:description" content="Hydrodynamic modeling · GIS & remote sensing · climate projection · ML for floods and droughts." />
   <meta property="og:image" content="https://meawman.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Mahfujur Rahman Joy" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#06292d" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -20,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="assets/css/v2.css?v=20261213" />
+  <link rel="stylesheet" href="assets/css/v2.css?v=20261213b" />
   <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500);</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahfujur Rahman Joy","url":"https://meawman.github.io/","jobTitle":"Research Consultant","email":"mahfuj2sust@gmail.com","worksFor":{"@type":"Organization","name":"Center for Environmental and Geographic Information Services (CEGIS)"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangladesh University of Engineering and Technology (BUET)"},{"@type":"CollegeOrUniversity","name":"Shahjalal University of Science and Technology (SUST)"}],"sameAs":["https://github.com/meawman","https://www.linkedin.com/in/mahfujur-rahman-joy","https://scholar.google.com/citations?user=kWzC3RUAAAAJ&hl=en","https://www.researchgate.net/profile/Mahfujur-Rahman-Joy","https://orcid.org/0009-0003-4202-9776"],"address":{"@type":"PostalAddress","addressLocality":"Dhaka, Bangladesh"}}</script>
 </head>
@@ -28,7 +31,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
-    <a href="#home" class="brand" aria-label="Back to top">
+    <a href="#home" class="brand">
       <img src="assets/favicon.svg" alt="" width="34" height="34" />
       <span><b>Mahfujur Rahman Joy</b><small>Water resources engineer</small></span>
     </a>
@@ -53,19 +56,19 @@
       <canvas id="river" aria-hidden="true"></canvas>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-in">
-        <p class="status"><span class="dot"></span><span id="heroStatus"></span></p>
-        <h1 class="name" id="heroName"></h1>
-        <p class="role" aria-live="polite"><span id="role"></span></p>
-        <p class="bio" id="heroBio"></p>
+        <p class="status"><span class="dot"></span><span id="heroStatus">Research Consultant @ CEGIS · M.Sc. (WRD) @ BUET</span></p>
+        <h1 class="name" id="heroName">Mahfujur Rahman Joy</h1>
+        <p class="role"><span id="role">Water Resources Engineer</span></p>
+        <p class="bio" id="heroBio">Civil &amp; Environmental Engineer working as a <strong>Research Consultant at CEGIS</strong>, a public trust under the Ministry of Water Resources, Bangladesh, while pursuing an <strong>M.Sc. in Water Resources Development (WRD) at BUET</strong>. I build river models, read the Earth from orbit, and use machine learning to understand floods and droughts in a changing climate.</p>
         <div class="cta">
           <a class="btn primary" href="#research">See my research</a>
           <a class="btn" href="#tools">See my tools</a>
-          <a class="btn ghost" href="https://lumpsum-research.web.app" target="_blank" rel="noopener">LumpSum Research Group ↗</a>
+          <a class="btn ghost" href="https://lumpsum-research.web.app" target="_blank" rel="noopener">LumpSum Research Group <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
           <a class="btn ghost" id="cvBtn" href="#" target="_blank" rel="noopener" hidden>Download CV</a>
         </div>
         <div class="socials" id="socials"></div>
       </div>
-      <aside class="now" id="nowCard">
+      <aside class="now" id="nowCard" aria-label="Now working on">
         <p class="now-k"><span class="dot"></span>Now working on</p>
         <p class="now-t" id="nowTitle"></p>
         <p class="now-m" id="nowMeta"></p>
@@ -74,6 +77,7 @@
     </section>
 
     <section id="numbers" class="numbers" aria-label="At a glance"><div class="wrap stats" id="stats"></div></section>
+    <div class="current" id="current" aria-hidden="true"><div class="current-track" id="currentTrack"></div></div>
 
     <section id="about" class="band">
       <div class="wrap">
@@ -102,7 +106,7 @@
     <section id="tools" class="band deep">
       <div class="wrap">
         <div class="head"><h2>Tools I’ve built</h2><p class="lede">Hydrology tools I’ve built for real projects. Each card shows what a tool takes in and gives back. Access is by request: ask for the tools you need and I’ll set you up.</p></div>
-        <div class="chips" id="toolGroups" role="tablist" aria-label="Tool category"></div>
+        <div class="chips" id="toolGroups" role="group" aria-label="Tool category"></div><p class="sr" id="toolCount" aria-live="polite"></p>
         <div class="tools" id="toolGrid"></div>
       </div>
     </section>
@@ -113,7 +117,7 @@
         <div class="map">
           <div class="map-fig"><svg id="bd" viewBox="0 0 400 480" role="img" aria-label="Map of Bangladesh with major rivers and study sites"></svg></div>
           <div class="map-side">
-            <article class="site" id="site" aria-live="polite"></article>
+            <article class="site" id="site"></article>
             <div class="site-list" id="siteList"></div>
             <p class="note">Nationwide: CMIP6 drought projection, GCM precipitation reliability and soil-moisture drought studies cover all of Bangladesh.</p>
           </div>
@@ -125,10 +129,11 @@
       <div class="wrap">
         <div class="head"><h2>Publications</h2><p class="lede" id="pubNote"></p></div>
         <div class="pub-bar">
-          <div class="chips" id="pubTypes" role="tablist" aria-label="Publication type"></div>
+          <div class="chips" id="pubTypes" role="group" aria-label="Publication type"></div>
           <label class="search"><span class="sr">Search publications</span>
             <input id="pubSearch" type="search" placeholder="Search title, co-author, venue, method" /></label>
         </div>
+        <p class="sr" id="pubCount" aria-live="polite"></p>
         <div class="pubs" id="pubs"></div>
       </div>
     </section>
@@ -150,7 +155,7 @@
     </section>
 
     <section id="contact" class="contact">
-      <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="w1" /><path class="w2" /><path class="w3" /></svg>
+      <div class="tide" id="tide" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap contact-in">
         <h2>Let’s build something that floats.</h2>
         <p class="avail" id="avail"></p>
@@ -163,11 +168,11 @@
     </section>
   </main>
 
-  <footer class="foot"><div class="wrap"><span>© <span id="year"></span> Mahfujur Rahman Joy</span><span>Last updated <span id="updated"></span> · <a href="#home">Back to top ↑</a></span></div></footer>
+  <footer class="foot"><div class="wrap"><span>© <span id="year"></span> Mahfujur Rahman Joy</span><span>Last updated <span id="updated"></span> · <button class="motion-toggle" id="motionToggle" aria-pressed="false">Pause motion</button> · <a href="#home">Back to top ↑</a></span></div></footer>
 
   <div class="overlay" id="cite" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="citeTitle">
-      <div class="m-head"><h3 id="citeTitle">Cite this work</h3><button class="x" data-close aria-label="Close">✕</button></div>
+      <div class="m-head"><h2 id="citeTitle" class="m-title">Cite this work</h2><button class="x" data-close aria-label="Close">✕</button></div>
       <p class="m-label">APA</p><pre id="apa"></pre>
       <p class="m-label">BibTeX</p><pre id="bib" class="code"></pre>
       <div class="m-act"><button class="btn" data-copy="apa">Copy APA</button><button class="btn primary" data-copy="bib">Copy BibTeX</button></div>
@@ -175,12 +180,12 @@
   </div>
   <div class="overlay" id="shotView" hidden>
     <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="shotTitle">
-      <div class="m-head"><h3 id="shotTitle">Screenshot</h3><button class="x" data-close aria-label="Close">✕</button></div>
+      <div class="m-head"><h2 id="shotTitle" class="m-title">Screenshot</h2><button class="x" data-close aria-label="Close">✕</button></div>
       <img id="shotImg" class="shot-big" alt="" width="1280" height="800">
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/v2.js?v=20261213"></script>
+  <script src="assets/js/v2.js?v=20261213b"></script>
 </body>
 </html>
