@@ -56,7 +56,7 @@ pre{overflow-x:auto}
 .btn:disabled,.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.ghost{border-color:transparent;background:rgba(143,224,213,.12)}
-.btn .rip{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.25;pointer-events:none;animation:rip var(--dur-4) var(--ease-out) forwards}
+.btn .rip,.launch .rip{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.25;pointer-events:none;animation:rip var(--dur-4) var(--ease-out) forwards}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 
 /* ---------- nav ---------- */
@@ -376,6 +376,7 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .launch:hover{transform:translateY(-2px);box-shadow:var(--glow)}
 .launch:hover .ar{transform:translateX(4px)}
 .launch:active{transform:none}
+.launch{position:relative;overflow:hidden;isolation:isolate}
 .t-acts{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:flex-end}
 
 /* ---------- map ---------- */

@@ -744,16 +744,17 @@
   // ------------------------------------------------------------ publications
   const state = { type: 'all', q: '' };
   function renderPubTabs() {
-    const pubs = D.publications || [];
+    // only published papers are listed; accepted, in-revision and preprint entries stay in the data for later
+    const pubs = (D.publications || []).filter((p) => p.status === 'published');
     const types = [['all', 'All', pubs.length], ['journal', 'Journal', pubs.filter((p) => p.type === 'journal').length], ['conference', 'Conference', pubs.filter((p) => p.type === 'conference').length]];
     $('#pubTypes').innerHTML = types.map(([k, l, n]) => '<button data-t="' + k + '" aria-pressed="' + (state.type === k) + '">' + l + '<em>' + n + '</em></button>').join('');
-    const pub = pubs.filter((p) => p.status === 'published').length;
-    $('#pubNote').textContent = pub + ' published' + (pubs.length > pub ? ', and ' + (pubs.length - pub) + ' accepted, in revision or in preprint.' : '.');
+    $('#pubNote').textContent = pubs.length + (pubs.length === 1 ? ' published paper.' : ' published papers.');
   }
   function renderPubs() {
     const q = state.q.toLowerCase();
     const self = D.profile.name.toLowerCase();
     const list = (D.publications || []).map((p, i) => Object.assign({ _i: i }, p))
+      .filter((p) => p.status === 'published')
       .filter((p) => state.type === 'all' || p.type === state.type)
       .filter((p) => !q || [p.title, p.venue, p.authors.join(' '), (p.tags || []).join(' '), p.year].join(' ').toLowerCase().includes(q));
     const el = $('#pubs');
