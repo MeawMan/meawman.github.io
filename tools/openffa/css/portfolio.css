@@ -23,8 +23,15 @@
   --font-gauge: 'Space Grotesk', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --bar-h: 55px;
-  --radius-control: 999px; --radius-sheet: 14px;
+  --radius-control: 10px; --radius-sheet: 14px;
 }
+/* pill buttons like the portfolio; text fields keep a 10px corner so long pasted text is never clipped */
+button.btn, .seg { border-radius: 999px; }
+button.btn { transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s; }
+button.btn:hover:not(:disabled) { transform: translateY(-1px); }
+:root[data-theme="dark"] button.btn:not(.secondary):not(.quiet):not(.danger), :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #06292d; }
+@media (max-width: 860px) { .staff ol button.step { padding-inline: .7rem; } }
+@media (prefers-reduced-motion: reduce) { button.btn { transition: none; } button.btn:hover:not(:disabled) { transform: none; } }
 html[data-theme] .app { max-width: none; padding-block: 0; } /* undo tool-shell's width cap */
 
 /* ---- portfolio header ---- */
