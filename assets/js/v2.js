@@ -361,10 +361,10 @@
     $('#expNote').textContent = ex.length + ' roles across research, consulting and engineering design. Newest first.';
     $('#jobs').innerHTML = ex.map((e, i) => {
       const cur = !e.end;
-      return '<li class="job' + (i === 0 ? ' open' : '') + '" data-r><article class="jcard">' +
-        '<h3 class="jt"><button class="jhead" aria-expanded="' + (i === 0) + '" aria-controls="job-' + i + '"><span class="jmain"><span class="jrole">' + esc(e.role) + (cur ? '<span class="live">Current</span>' : '') + '</span><span class="org">' + esc(e.org) + '</span></span>' +
+      return '<li class="job" data-r><article class="jcard">' +
+        '<h3 class="jt"><button class="jhead" aria-expanded="false" aria-controls="job-' + i + '"><span class="jmain"><span class="jrole">' + esc(e.role) + (cur ? '<span class="live">Current</span>' : '') + '</span><span class="org">' + esc(e.org) + '</span></span>' +
         '<span class="when"><b>' + monthLabel(e.start) + ' – ' + monthLabel(e.end) + '</b>' + esc([duration(e.start, e.end), e.mode, e.location].filter(Boolean).join(' · ')) + '</span>' +
-        '<span class="chev">' + (i === 0 ? 'Less' : 'Details') + '</span></button></h3>' +
+        '<span class="chev">Details</span></button></h3>' +
         '<div class="jbody" id="job-' + i + '"><div><div class="jin">' +
         (e.orgNote ? '<p class="org">' + esc(e.orgNote) + '</p>' : '') +
         (e.project ? '<div class="proj"><b>Project</b>' + esc(e.project) + '</div>' : '') +
@@ -415,7 +415,7 @@
     $('#edu').innerHTML = (D.education || []).map((e, i) =>
       '<article class="ecard' + (e.status === 'ongoing' ? ' cur' : '') + '" data-r style="--d:' + i * 80 + 'ms"><p class="per"><span>' + esc(e.period) + '</span><span>' + (e.status === 'ongoing' ? 'In progress' : 'Completed') + '</span></p>' +
       '<h3>' + esc(e.degree) + '</h3><p class="org">' + esc(e.institution) + (e.location ? ' · ' + esc(e.location) : '') + '</p>' +
-      (e.note ? '<p class="muted">' + esc(e.note) + '</p>' : '') + (e.grade ? '<p class="muted">' + esc(e.grade) + '</p>' : '') + '</article>').join('');
+      (e.grade ? '<p class="muted">' + esc(e.grade) + '</p>' : '') + '</article>').join('');
   }
 
   // ------------------------------------------------------------ tools
@@ -454,6 +454,21 @@
     ml: { shot: 'hydro-ml', in: ['Excel, CSV, TSV or TXT, paste, or a project file', 'A target series and the inputs to learn from'], out: ['Model leaderboard (NSE, KGE, PBIAS, RMSE)', 'Copyable results and model details'] },
     dsbc: { shot: 'dsbc', in: ['Observations, reanalysis and GCM series', 'CSV, TXT or Excel; daily, weekly or monthly'], out: ['Downscaled and bias-corrected series', 'Excel export'] }
   };
+  // Real views of each tool, captured from the tool running on its own example data (Dec 2026)
+  const SNAPS = {
+    gap: ['Diagnose: where the gaps are and how long they run', 'The filled record, scored against values it never saw', 'Methods ranked for the gap types found'],
+    band: ['Daily minimum–maximum band and average', 'Series Generator: holes filled from the record’s own rhythm'],
+    ffa: ['Design floods with a 90% confidence band', 'Trend check: Mann–Kendall test and Sen’s slope', 'Choose distributions and fitting methods'],
+    idf: ['IDF curves from 5 minutes to 2 days', 'Design storm hyetograph for SWMM and HEC-HMS', 'Probability plot of the annual maxima'],
+    depend: ['Dependable maximum water-level curve', '97% dependable values, ready for a report', 'Dependable minimum curve and its settings'],
+    cn: ['Area-weighted CN and runoff for each sub-catchment', 'Land-use sheet pasted straight from Excel'],
+    profile: ['Longitudinal thalweg profile with the reach plan', 'Cross-section inspector with editable Y-Z points'],
+    catchment: ['Slope, land cover and soil statistics per catchment', 'Polder drainage units: flow model with embankments and khals'],
+    ml: ['Observed discharge against the best models’ predictions', 'Look at the record before training'],
+    dsbc: ['Bias correction: seasonal cycle and distribution', 'Preview of each station’s series'],
+  };
+  const snapSrc = (dir, k, big) => 'assets/shots/' + dir + '/' + (k + 1) + (big ? '' : '-800') + '.jpg';
+
   // Request access: the tools site's request page when its address is set (settings.toolsSiteUrl), otherwise an email
   const toolSlug = (t) => ((t.url || '').match(/tools\/([^/]+)/) || [])[1] || '';
   function accessHref(t) {
@@ -472,29 +487,37 @@
     $('#toolGroups').innerHTML = groups.map((g, i) => '<button aria-pressed="' + (i === 0) + '" data-g="' + esc(g) + '">' + esc(g) + '<em>' + (g === 'All' ? tools.length : tools.filter((t) => t.group === g).length) + '</em></button>').join('');
     const li = (a) => a.map((x) => '<li>' + esc(x) + '</li>').join('');
     $('#toolGrid').innerHTML = tools.map((t, i) => {
-      const io = TOOL_IO[t.icon] || { in: [], out: [] };
-      const shot = io.shot ? 'assets/shots/' + io.shot + '.jpg' : '';
-      const media = shot
-        ? '<button class="t-shot" data-shot="' + esc(shot) + '" data-name="' + esc(t.name) + '" aria-label="Enlarge screenshot of ' + esc(t.name) + '"><img src="' + esc(shot.replace(/\.jpg$/, '-800.jpg')) + '" srcset="' + esc(shot.replace(/\.jpg$/, '-800.jpg')) + ' 800w, ' + esc(shot) + ' 1280w" sizes="(min-width: 1240px) 390px, (min-width: 760px) 45vw, 92vw" alt="" loading="lazy" decoding="async" width="1280" height="800"><span class="zoom" aria-hidden="true">⤢</span></button>'
-        : '<div class="t-shot none"><svg class="t-art" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">' + toolArt(t.icon) + '</svg><span>Screenshot coming soon</span></div>';
-      return '<article class="tool" data-r data-g="' + esc(t.group) + '" style="--c:' + (ACC[t.accent] || ACC.teal) + ';--d:' + (i % 3) * 80 + 'ms;view-transition-name:tool-' + i + '">' + media +
-        '<div class="t-top"><span>' + esc(t.group) + '</span><span class="badge' + (t.status === 'beta' ? ' beta' : '') + '">' + (t.status === 'beta' ? 'Beta' : t.status === 'soon' ? 'Soon' : 'Live') + '</span></div>' +
+      const io = TOOL_IO[t.icon] || { in: [], out: [] }, caps = SNAPS[t.icon] || [], dir = io.shot;
+      const views = caps.length && dir
+        ? '<div class="stage" style="--lag:' + (i % 4) * 1.3 + 's">' +
+          caps.map((c, k) => '<img class="snap' + (k ? '' : ' on') + '" ' + (k ? 'data-src' : 'src') + '="' + snapSrc(dir, k) + '" ' + (k ? 'data-srcset' : 'srcset') + '="' + snapSrc(dir, k) + ' 800w, ' + snapSrc(dir, k, 1) + ' 1280w" sizes="(min-width: 900px) 600px, 94vw" alt="" decoding="async" loading="lazy" width="1280" height="800">').join('') +
+          '<button class="stage-open" data-open aria-label="Enlarge the views of ' + esc(t.name) + '"></button>' +
+          '<span class="prog" aria-hidden="true"></span>' +
+          '<div class="stage-bar"><svg class="sig k-' + esc(t.icon) + '" viewBox="0 0 320 84" aria-hidden="true">' + toolArt(t.icon) + '</svg>' +
+          '<p class="cap">' + esc(caps[0]) + '</p>' +
+          (caps.length > 1 ? '<div class="dots" role="group" aria-label="Views of ' + esc(t.name) + '">' + caps.map((c, k) => '<button aria-pressed="' + (k === 0) + '" data-k="' + k + '" aria-label="View ' + (k + 1) + ' of ' + caps.length + ': ' + esc(c) + '"></button>').join('') + '</div>' : '') +
+          '</div></div>'
+        : '<div class="stage none"><svg class="t-art" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">' + toolArt(t.icon) + '</svg><span>Screenshots coming soon</span></div>';
+      return '<article class="tool" data-r data-g="' + esc(t.group) + '" data-i="' + i + '" style="--c:' + (ACC[t.accent] || ACC.teal) + ';--d:' + (i % 2) * 90 + 'ms;view-transition-name:tool-' + i + '">' + views +
+        '<div class="t-body"><div class="t-top"><span>' + esc(t.group) + '</span><span class="badge' + (t.status === 'beta' ? ' beta' : '') + '">' + (t.status === 'beta' ? 'Beta' : t.status === 'soon' ? 'Soon' : 'Live') + '</span></div>' +
         '<h3>' + esc(t.name) + '</h3><p class="tl">' + esc(t.tagline) + '</p>' +
-        '<p class="t-what">' + esc(t.description) + '</p>' +
+        (io.in.length ? '<p class="flow"><span><b>Takes</b>' + esc(io.in[0]) + '</span><span class="to" aria-hidden="true"></span><span><b>Gives</b>' + esc(io.out[0]) + '</span></p>' : '') +
+        '<details><summary>What it does</summary><p>' + esc(t.description) + '</p>' +
         (io.in.length ? '<div class="io"><div><b>Takes</b><ul>' + li(io.in) + '</ul></div><div><b>Gives</b><ul>' + li(io.out) + '</ul></div></div>' : '') +
-        ((t.features || []).length ? '<details><summary>All features</summary><ul>' + li(t.features) + '</ul></details>' : '') +
+        ((t.features || []).length ? '<p class="fh">Features</p><ul>' + li(t.features) + '</ul>' : '') + '</details>' +
         '<div class="t-go"><div class="tags">' + (t.tags || []).slice(0, 2).map((g) => '<span class="tag">' + esc(g) + '</span>').join('') + '</div>' +
         (/^mailto:/.test(accessHref(t))
           ? '<a class="launch" href="' + esc(accessHref(t)) + '" data-access="' + esc(t.name) + '">Request access <span class="ar" aria-hidden="true">→</span><span class="sr"> to ' + esc(t.name) + '</span></a>'
-          : '<a class="launch" href="' + esc(accessHref(t)) + '" target="_blank" rel="noopener">Request access <span class="ar" aria-hidden="true">↗</span><span class="sr"> to ' + esc(t.name) + ' on the tools site (opens in a new tab)</span></a>') + '</div></article>';
+          : '<a class="launch" href="' + esc(accessHref(t)) + '" target="_blank" rel="noopener">Request access <span class="ar" aria-hidden="true">↗</span><span class="sr"> to ' + esc(t.name) + ' on the tools site (opens in a new tab)</span></a>') + '</div></div></article>';
     }).join('');
+    stages(tools);
     $$('.t-art .a').forEach((p) => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) || 600); } catch (e) { p.style.setProperty('--len', 600); } });
     // the mail app may not open (for example inside an embedded viewer), so copy the address as well
     $('#toolGrid').addEventListener('click', (e) => {
       const a = e.target.closest('[data-access]');
       if (a) { copy(primaryEmail(), 'Email copied too, in case your mail app didn’t open'); return; }
-      const s = e.target.closest('[data-shot]');
-      if (s) openShot(s.dataset.shot, s.dataset.name, s);
+      const o = e.target.closest('[data-open]');
+      if (o) { const c = o.closest('.tool'), t = tools[+c.dataset.i]; openShot(t, c._k || 0, o); }
     });
     $('#toolGroups').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
@@ -504,8 +527,16 @@
       if (document.startViewTransition && !reduced) document.startViewTransition(apply); else apply();
     });
     const ov = $('#shotView');
-    ov.addEventListener('click', (e) => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) closeShot(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ov.hidden) closeShot(); });
+    ov.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget || e.target.closest('[data-close]')) closeShot();
+      const n = e.target.closest('[data-step]'); if (n) paintShot(shotK + +n.dataset.step);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (ov.hidden) return;
+      if (e.key === 'Escape') closeShot();
+      if (e.key === 'ArrowRight') paintShot(shotK + 1);
+      if (e.key === 'ArrowLeft') paintShot(shotK - 1);
+    });
     if (fine) {
       const grid = $('#toolGrid'); let raf = 0, card = null, ev = null;
       const paint = () => {
@@ -520,15 +551,55 @@
       grid.addEventListener('pointerleave', () => { if (card) card.classList.remove('tilt'); card = null; });
     }
   }
-  let shotFrom = null;
-  function openShot(src, name, from) {
-    shotFrom = from;
-    $('#shotImg').src = src; $('#shotImg').alt = 'Screenshot of ' + name; $('#shotTitle').textContent = name;
+  // ---- the moving views on each tool card: they cross-fade on a timer while the card is on screen,
+  // hold still while the pointer or keyboard focus is on the card, and never move under reduced motion
+  function stages(tools) {
+    const show = (card, k) => {
+      const imgs = $$('.snap', card), dots = $$('.dots button', card), caps = SNAPS[tools[+card.dataset.i].icon];
+      k = (k + imgs.length) % imgs.length; card._k = k;
+      const img = imgs[k];
+      if (img.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; }
+      // fetch the one after too, so the next fade never shows an empty frame
+      const nx = imgs[(k + 1) % imgs.length]; if (nx.dataset.src && 'IntersectionObserver' in window) { nx.srcset = nx.dataset.srcset; nx.src = nx.dataset.src; delete nx.dataset.src; }
+      imgs.forEach((x, n) => x.classList.toggle('on', n === k));
+      dots.forEach((d, n) => d.setAttribute('aria-pressed', String(n === k)));
+      const cp = $('.cap', card); cp.textContent = caps[k]; cp.style.animation = 'none'; void cp.offsetWidth; cp.style.animation = '';
+      const pg = $('.prog', card); pg.classList.remove('run'); void pg.offsetWidth; pg.classList.add('run');
+    };
+    $$('.tool').forEach((card) => {
+      const st = $('.stage:not(.none)', card); if (!st) return;
+      const pg = $('.prog', st);
+      if ($$('.snap', st).length < 2) { pg.remove(); return; }
+      pg.addEventListener('animationend', () => { if (reduced) return; if (card.classList.contains('playing')) show(card, (card._k || 0) + 1); else card._due = true; });
+      $$('.dots button', st).forEach((d) => d.addEventListener('click', () => show(card, +d.dataset.k)));
+    });
+    // a card only runs its timer while it is on screen
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+      const card = e.target; card.classList.toggle('playing', e.isIntersecting);
+      const pg = $('.prog', card); if (!pg || !e.isIntersecting) return;
+      if (!card._started) { card._started = true; if (!reduced) pg.classList.add('run', 'first'); }
+      else if (card._due) { card._due = false; show(card, (card._k || 0) + 1); }
+    }), { threshold: 0.35 }) : null;
+    $$('.tool').forEach((c) => (io ? io.observe(c) : c.classList.add('playing')));
+    // turning motion back on restarts the timers of the cards in view
+    addEventListener('motionchange', () => { if (!reduced) $$('.tool.playing').forEach((c) => { const pg = $('.prog', c); if (pg && !pg.classList.contains('run')) { pg.classList.add('run'); } }); });
+  }
+  let shotFrom = null, shotTool = null, shotK = 0;
+  function openShot(t, k, from) {
+    shotFrom = from; shotTool = t; $('#shotTitle').textContent = t.name;
+    paintShot(k);
     $('#shotView').hidden = false; trap(true); $('#shotView [data-close]').focus();
+  }
+  function paintShot(k) {
+    const caps = SNAPS[shotTool.icon], dir = TOOL_IO[shotTool.icon].shot;
+    shotK = (k + caps.length) % caps.length;
+    $('#shotImg').src = snapSrc(dir, shotK, 1); $('#shotImg').alt = shotTool.name + ': ' + caps[shotK];
+    $('#shotCap').textContent = caps[shotK] + (caps.length > 1 ? ' (' + (shotK + 1) + ' of ' + caps.length + ')' : '');
+    $$('#shotView .m-nav').forEach((b) => { b.hidden = caps.length < 2; });
   }
   function closeShot() { $('#shotView').hidden = true; trap(false); if (shotFrom) shotFrom.focus(); }
   // while a dialog is open, everything behind it is inert, so Tab stays inside
-  function trap(open) { ['#main', '.nav', '.foot', '.xp'].forEach((q) => { const el = $(q); if (el) el.inert = open; }); document.body.style.overflow = open ? 'hidden' : ''; }
+  function trap(open) { ['#main', '.nav', '.foot', '.xp', '#buddy'].forEach((q) => { const el = $(q); if (el) el.inert = open; }); document.body.style.overflow = open ? 'hidden' : ''; }
 
   // ------------------------------------------------------------ map
   const BD = [[88.45, 26.63], [88.75, 26.3], [89.05, 26.28], [89.35, 26.0], [89.6, 26.05], [89.85, 25.95], [89.85, 25.3], [90.4, 25.17], [91.2, 25.2], [92.0, 25.15],
@@ -762,6 +833,47 @@
     if (rmq.addEventListener) rmq.addEventListener('change', () => set(paused));
   }
 
+  // A small pixel Joy docks in the corner once the hero has scrolled away and says one line per section
+  const BUDDY_LINES = {
+    about: 'This is what I work on, day to day.', experience: 'Newest first. Open Details for the full story.',
+    education: 'SUST, then BUET. Still learning.', tools: 'Each card plays the real tool at work.',
+    map: 'Every dot is a place I’ve studied.', research: 'Papers and preprints. Try the Cite button.',
+    skills: 'My toolbox. Google Earth Engine is my favourite.', leadership: 'Teams I’ve helped run.',
+    contact: 'Say hello! I usually reply within a few days.',
+  };
+  function buddy() {
+    const el = $('#buddy');
+    if (!el || !window.PixelAvatar || (D.buddy && D.buddy.enabled === false)) { if (el) el.remove(); return; }
+    const pal = new window.PixelAvatar($('#buddyCanvas'), $('#buddyBubble'), { mini: true, autoTalk: false });
+    pal.setMotion(reduced); pal.paused = true;
+    addEventListener('motionchange', () => pal.setMotion(reduced));
+    const hero = $('#home');
+    if (!('IntersectionObserver' in window) || !hero) { el.classList.add('show'); pal.paused = false; return; }
+    new IntersectionObserver(([en]) => { const shown = !en.isIntersecting; el.classList.toggle('show', shown); pal.paused = !shown; }, { threshold: 0.15 }).observe(hero);
+    // phones: step aside while the page moves, so it never sits on text being read
+    if (matchMedia('(max-width: 640px)').matches) {
+      let t = 0;
+      addEventListener('scroll', () => { el.classList.add('quiet'); clearTimeout(t); t = setTimeout(() => el.classList.remove('quiet'), 700); }, { passive: true });
+    }
+    // step aside at the very bottom, so the footer links stay clear
+    const foot = $('.foot'); if (foot) new IntersectionObserver(([en]) => el.classList.toggle('away', en.isIntersecting)).observe(foot);
+    const said = {};
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      const id = en.target.id;
+      if (!en.isIntersecting || !el.classList.contains('show') || said[id] || !BUDDY_LINES[id]) return;
+      said[id] = true; pal.react(id === 'contact' ? 'smile' : 'wink', 1200); pal.say(BUDDY_LINES[id]);
+    }), { threshold: 0.35 });
+    $$('main > section[id]').forEach((x) => { if (!x.hidden) io.observe(x); });
+    $('#buddyBtn').addEventListener('click', () => pal.poke());
+  }
+  // Section headings get a short wave underline that draws in once, then keeps flowing while on screen
+  function heads() {
+    const hs = $$('main .head');
+    if (!('IntersectionObserver' in window)) { hs.forEach((h) => h.classList.add('wet')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('wet'); io.unobserve(e.target); } }), { threshold: 0.6 });
+    hs.forEach((h) => io.observe(h));
+  }
+
   function applySections() {
     SECTIONS.forEach(([id]) => { if (!on(id)) { const s = document.getElementById(id); if (s) s.hidden = true; } });
   }
@@ -780,7 +892,8 @@
     $('#year').textContent = new Date().getFullYear();
     if (D.meta && D.meta.updated) $('#updated').textContent = new Date(D.meta.updated + 'T00:00:00').toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' });
     reveal($$('[data-r]'));
-    ripples(); cardLight(); onScreen(); motionToggle();
+    ripples(); cardLight(); onScreen(); motionToggle(); heads();
+    try { buddy(); } catch (err) { console.error('buddy', err); }
     try { river(); } catch (err) { console.error('river', err); }
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 60); }

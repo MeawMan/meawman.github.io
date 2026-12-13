@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="assets/css/v2.css?v=20261213d" />
+  <link rel="stylesheet" href="assets/css/v2.css?v=20261213h" />
   <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500);</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahfujur Rahman Joy","url":"https://meawman.github.io/","jobTitle":"Research Consultant","email":"mahfuj2sust@gmail.com","worksFor":{"@type":"Organization","name":"Center for Environmental and Geographic Information Services (CEGIS)"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Bangladesh University of Engineering and Technology (BUET)"},{"@type":"CollegeOrUniversity","name":"Shahjalal University of Science and Technology (SUST)"}],"sameAs":["https://github.com/meawman","https://www.linkedin.com/in/mahfujur-rahman-joy","https://scholar.google.com/citations?user=kWzC3RUAAAAJ&hl=en","https://www.researchgate.net/profile/Mahfujur-Rahman-Joy","https://orcid.org/0009-0003-4202-9776"],"address":{"@type":"PostalAddress","addressLocality":"Dhaka, Bangladesh"}}</script>
 </head>
@@ -105,7 +105,7 @@
 
     <section id="tools" class="band deep">
       <div class="wrap">
-        <div class="head"><h2>Tools I’ve built</h2><p class="lede">Hydrology tools I’ve built for real projects. Each card shows what a tool takes in and gives back. Access is by request: ask for the tools you need and I’ll set you up.</p></div>
+        <div class="head"><h2>Tools I’ve built</h2><p class="lede">Hydrology tools I’ve built for real projects. Each card plays real views of the tool at work. Access is by request: ask for the tools you need and I’ll set you up.</p></div>
         <div class="chips" id="toolGroups" role="group" aria-label="Tool category"></div><p class="sr" id="toolCount" aria-live="polite"></p>
         <div class="tools" id="toolGrid"></div>
       </div>
@@ -181,11 +181,18 @@
   <div class="overlay" id="shotView" hidden>
     <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="shotTitle">
       <div class="m-head"><h2 id="shotTitle" class="m-title">Screenshot</h2><button class="x" data-close aria-label="Close">✕</button></div>
-      <img id="shotImg" class="shot-big" alt="" width="1280" height="800">
+      <div class="shot-wrap"><img id="shotImg" class="shot-big" alt="" width="1280" height="800">
+        <button class="m-nav prev" data-step="-1" aria-label="Previous view">‹</button><button class="m-nav next" data-step="1" aria-label="Next view">›</button></div>
+      <p class="shot-cap" id="shotCap"></p>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="buddy" id="buddy">
+    <p class="buddy-bubble" id="buddyBubble" aria-live="polite"></p>
+    <button class="buddy-btn" id="buddyBtn" aria-label="Pixel Joy: click for a reaction"><canvas id="buddyCanvas" width="56" height="48"></canvas></button>
+  </div>
 
-  <script src="assets/js/v2.js?v=20261213d"></script>
+  <script src="assets/js/avatar.js?v=20261213h"></script>
+  <script src="assets/js/v2.js?v=20261213h"></script>
 </body>
 </html>
