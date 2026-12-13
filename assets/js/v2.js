@@ -447,16 +447,16 @@
   };
   // Real views of each tool, captured from the tool running on its own example data (Dec 2026)
   const SNAPS = {
-    gap: ['Diagnose: the record with every gap marked', 'The filled record: observed in blue, filled in orange', 'Findings: short runs and long blocks, series by series', 'Methods ranked for the gap types found'],
+    gap: ['Diagnose: gap lengths and the months they fall in', 'Methods ranked for the gap types found', 'Hold-out test: error by method on your own data', 'The filled record, observed against filled', 'Rating curve: segments fitted to the gaugings'],
     band: ['Daily minimum–maximum band, with the table beneath', 'Series Generator: the real record and its filled holes'],
-    ffa: ['Design floods with a 90% confidence band', 'Annual maximum series with Sen’s slope trend', 'Design-flood table, with extrapolations flagged'],
-    idf: ['IDF curves from 5 minutes to 2 days', 'Probability plot of the annual maxima', 'Design storm: alternating-block hyetograph'],
-    depend: ['Dependable maximum water-level curve', 'Dependable minimum water-level curve'],
-    cn: ['Area-weighted CN and runoff for each sub-catchment', 'Land-use sheet pasted straight from Excel'],
-    profile: ['Longitudinal thalweg profile along the reach', 'Cross-section with its bed level', 'Reach plan in projected metres'],
-    catchment: ['Polder 35/1: surveyed embankment, sluices and DEM', 'Flow model: drainage lines traced inside the embankment', 'The hydrology panel that builds it'],
-    ml: ['Observed discharge against the best models’ predictions', 'Leaderboard: NSE, KGE and PBIAS for every model', 'Look at the record before training'],
-    dsbc: ['Seasonal cycle: observed, raw model and each correction', 'Annual means through calibration and the future run', 'Distribution of daily values after correction', 'Preview of each station’s series'],
+    ffa: ['Record checks: annual maxima with Sen’s slope', 'Pick the distributions and estimation methods to compare', 'Frequency curve on probability paper', 'Non-stationary GEV: return levels that move with a covariate'],
+    idf: ['Annual maxima over time, for each duration', 'L-moment ratio diagram to choose a distribution', 'IDF equations compared by AICc', 'IDF curves from 5 minutes to 2 days', 'Design storm: alternating-block hyetograph'],
+    depend: ['Dependable maximum water-level curve', 'Dependable values at a glance, from a 39-year record', 'Dependable minimum curve with its settings'],
+    cn: ['Input sheet pasted straight from Excel', 'Area-weighted CN, runoff and volume per sub-catchment', 'Editable CN lookup by land cover and soil group'],
+    profile: ['Cross-section inspector: edit Y-Z points by hand', 'Longitudinal thalweg profile with bank crests', 'Plan map and the selected section'],
+    catchment: ['Polder 35/1: surveyed embankment, sluices and DEM', 'Flow model: drainage lines traced inside the embankment', 'Catchments coloured by slope, with statistics', 'Slope, land cover and soil per catchment'],
+    ml: ['Lag analysis: how far back each input matters', 'Leaderboard: NSE, KGE and PBIAS for every model', 'Observed against predicted hydrograph', 'Scatter of observed against predicted', 'Feature importance'],
+    dsbc: ['Calibration and test years for bias correction', 'Change in the climate signal kept, method by method', 'Distribution of daily values after correction', 'Annual means through calibration and the future run'],
   };
   const snapSrc = (dir, k, big) => 'assets/shots/' + dir + '/' + (k + 1) + (big ? '' : '-800') + '.jpg';
 
@@ -473,7 +473,7 @@
     return 'mailto:' + primaryEmail() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
   // The tool section is a workbench: a short index of every tool on one side, and one large preview on the other
-  // that plays real views of the selected tool. Picking a tool (click, hover with a mouse, or arrow keys) swaps the preview.
+  // that plays real views of the selected tool. Picking a tool (click or arrow keys) swaps the preview.
   function renderTools() {
     const tools = (D.tools || []).filter((t) => t.name);
     const groups = ['All'].concat([...new Set(tools.map((t) => t.group).filter(Boolean))]);
@@ -497,13 +497,13 @@
         ? '<div class="stage">' + caps.map((c, n) => '<img class="snap' + (n ? '' : ' on') + '" ' + (n ? 'data-src' : 'src') + '="' + snapSrc(dir, n) + '" ' + (n ? 'data-srcset' : 'srcset') + '="' + snapSrc(dir, n) + ' 800w, ' + snapSrc(dir, n, 1) + ' 1600w" sizes="(min-width: 960px) 720px, 94vw" alt="' + esc(t.name + ': ' + c) + '" decoding="async" width="1600" height="1000">').join('') +
           '<button class="stage-open" data-open aria-label="Enlarge the views of ' + esc(t.name) + '"></button>' +
           (caps.length > 1 ? '<span class="prog" aria-hidden="true"></span>' : '') +
-          '<div class="stage-bar"><svg class="sig k-' + esc(t.icon) + '" viewBox="' + artBox(t.icon) + '" aria-hidden="true">' + toolArt(t.icon) + '</svg>' +
+          '</div><div class="stage-bar"><svg class="sig k-' + esc(t.icon) + '" viewBox="' + artBox(t.icon) + '" aria-hidden="true">' + toolArt(t.icon) + '</svg>' +
           '<p class="cap">' + esc(caps[0]) + '</p>' +
           (caps.length > 1 ? '<div class="dots" role="group" aria-label="Views of ' + esc(t.name) + '">' + caps.map((c, n) => '<button aria-pressed="' + (n === 0) + '" data-k="' + n + '" aria-label="View ' + (n + 1) + ' of ' + caps.length + ': ' + esc(c) + '"></button>').join('') + '</div>' : '') +
-          '</div></div>'
+          '</div>'
         : '<div class="stage none"><svg class="t-art" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">' + toolArt(t.icon) + '</svg><span>Screenshots coming soon</span></div>';
-      return views + '<div class="t-body"><div class="t-top"><span>' + esc(t.group) + '</span>' + badge(t) + '</div>' +
-        '<h3>' + esc(t.name) + '</h3><p class="tl">' + esc(t.tagline) + '</p>' +
+      return views + '<div class="t-body"><div class="t-head"><h3>' + esc(t.name) + '</h3>' + badge(t) + '</div>' +
+        '<p class="tl">' + esc(t.tagline) + ' <span class="t-grp">' + esc(t.group) + '</span></p>' +
         (io.in.length ? '<p class="flow"><span><b>Takes</b>' + esc(io.in[0]) + '</span><span class="to" aria-hidden="true"></span><span><b>Gives</b>' + esc(io.out[0]) + '</span></p>' : '') +
         '<div class="t-go"><details><summary>What it does</summary><p>' + esc(t.description) + '</p>' +
         (io.in.length ? '<div class="io"><div><b>Takes</b><ul>' + li(io.in) + '</ul></div><div><b>Gives</b><ul>' + li(io.out) + '</ul></div></div>' : '') +
@@ -545,19 +545,14 @@
     }
     select(0);
 
-    // the index: click or Enter picks a tool; a mouse resting on a row previews it; arrows move through the list
+    // the index: click or Enter picks a tool; arrows move through the list
     const visible = () => rows.filter((r) => !r.classList.contains('gone'));
-    let hover = 0;
     grid.addEventListener('click', (e) => {
       const r = e.target.closest('.t-row'); if (r) { select(+r.dataset.i); return; }
       const a = e.target.closest('[data-access]');
       if (a) { copy(primaryEmail(), 'Email copied too, in case your mail app didn’t open'); return; }
       const o = e.target.closest('[data-open]'); if (o) openShot(tools[cur], k, o);
     });
-    if (fine) {
-      $('.t-index', grid).addEventListener('pointerover', (e) => { const r = e.target.closest('.t-row'); clearTimeout(hover); if (r) hover = setTimeout(() => select(+r.dataset.i), 140); });
-      $('.t-index', grid).addEventListener('pointerleave', () => clearTimeout(hover));
-    }
     $('.t-index', grid).addEventListener('keydown', (e) => {
       const v = visible(), at = v.indexOf(document.activeElement); if (at < 0) return;
       const to = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, Home: 0, End: v.length - 1 }[e.key];

@@ -244,12 +244,12 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .deep .chips button{background:rgba(143,224,213,.08);border-color:rgba(143,224,213,.2);color:#e9f6f4}
 .deep .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .bench{margin-top:28px;display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.5fr);gap:28px;align-items:start}
-.t-index{display:flex;flex-direction:column;gap:4px}
-.t-row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 12px 9px 14px;text-align:left;font:inherit;color:#e9f6f4;background:none;border:1px solid transparent;border-radius:12px;cursor:pointer;position:relative;isolation:isolate;overflow:hidden;transition:background var(--dur-2),border-color var(--dur-2)}
+.t-index{display:flex;flex-direction:column;gap:8px}
+.t-row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 14px 10px 16px;text-align:left;font:inherit;color:#e9f6f4;background:rgba(11,52,56,.55);border:1px solid rgba(143,224,213,.12);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset;cursor:pointer;position:relative;isolation:isolate;overflow:hidden;transition:background var(--dur-2),border-color var(--dur-2),transform var(--dur-3) var(--ease-out),box-shadow var(--dur-3)}
 .t-row::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,transparent),transparent 85%);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-4) var(--ease-out)}
 .t-row::after{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c);transform:scaleY(0);transition:transform var(--dur-3) var(--ease-out)}
-.t-row:hover{background:rgba(143,224,213,.06)}
-.t-row[aria-selected=true]{background:#0b3438;border-color:rgba(143,224,213,.2)}
+.t-row:hover{background:rgba(15,70,74,.7);border-color:rgba(143,224,213,.28);transform:translateX(3px)}
+.t-row[aria-selected=true]{background:#0e3d41;border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 12px 28px -18px rgba(0,0,0,.7),0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent)}
 .t-row[aria-selected=true]::before{transform:scaleX(1)}
 .t-row[aria-selected=true]::after{transform:scaleY(1)}
 .t-row:focus-visible{outline:2px solid var(--foam);outline-offset:2px}
@@ -261,7 +261,8 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 .t-row .badge{font-size:11.5px;padding:2px 8px}
 .t-row.gone{display:none}
 .js .t-index[data-r] .t-row{opacity:0;transform:translateX(-14px)}
-.js .t-index.in .t-row{opacity:1;transform:none;transition:opacity var(--dur-3) var(--ease-out) var(--d),transform var(--dur-4) var(--ease-out) var(--d),background var(--dur-2),border-color var(--dur-2)}
+.js .t-index.in .t-row{opacity:1;transform:none;transition:opacity var(--dur-3) var(--ease-out) var(--d),transform var(--dur-4) var(--ease-out) var(--d),background var(--dur-2),border-color var(--dur-2),box-shadow var(--dur-3)}
+.js .t-index.in .t-row:hover{transform:translateX(3px)}
 .js .t-index[data-r].in{animation:none}
 .tool.t-pane{position:sticky;top:84px}
 .t-pane>*{transition:opacity .16s var(--ease-in-out),transform .16s var(--ease-in-out)}
@@ -272,6 +273,14 @@ button.tag{cursor:pointer}button.tag:hover{border-color:var(--river);color:var(-
 @keyframes pane-in{from{opacity:0;transform:scale(.985)}}
 @keyframes rise-s{from{opacity:0;transform:translateY(8px)}}
 .t-pane .t-go{align-items:flex-start}
+.t-pane .stage-bar{position:static;margin:0;border-radius:0;border:0;border-bottom:1px solid rgba(143,224,213,.12);background:rgba(6,41,45,.6);backdrop-filter:none;padding:10px 14px 10px 16px}
+.t-pane .stage::after{display:none}
+.t-pane .stage{background:#071d20}
+.t-pane .snap{object-fit:cover;object-position:center}
+.t-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.t-pane h3{margin:0}
+.t-pane .t-body{padding:18px 22px 20px}
+.t-grp{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;color:#a9c9c5;border:1px solid rgba(143,224,213,.18);vertical-align:1px}
 .t-pane .t-go details{flex:1;margin-top:0}
 @media (max-width:959px){
   .bench{grid-template-columns:1fr;gap:16px}
