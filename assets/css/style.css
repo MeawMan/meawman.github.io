@@ -888,3 +888,28 @@ html.booted #boot { display: none; }
   .sec-head:has(.sec-lede) .sec-lede { grid-column: 2 / -1; grid-row: 3; }
   .sec-head:has(.sec-lede) .sec-note { grid-column: 3; grid-row: 2; }
 }
+
+/* ---------- what I work on: a moving scene on top of each card, in that card's colour ---------- */
+.focus { --fc: var(--accent); overflow: hidden; }
+.focus:nth-child(2) { --fc: var(--accent-3); }
+.focus:nth-child(3) { --fc: var(--accent-2); }
+.focus:nth-child(4) { --fc: var(--pink); }
+.focus-art { display: block; width: calc(100% + 44px); height: 96px; margin: -22px -22px 0; border-radius: 0; border-bottom: 1px dashed color-mix(in srgb, var(--fc) 35%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fc) 9%, var(--bg-2)), var(--bg-2));
+  --river: var(--fc); --accent: var(--text); }
+.focus .focus-icon { margin-top: 18px; }
+.focus-art .fa-line { fill: none; stroke: var(--fc); stroke-width: 2.2; stroke-linecap: round; }
+.focus-art .fa-soft { fill: none; stroke: color-mix(in srgb, var(--fc) 50%, transparent); stroke-width: 2; }
+.focus-art .fa-acc { fill: var(--text); }
+.focus-art .fa-dot { fill: var(--fc); }
+.focus-art .edge { stroke: var(--fc); stroke-width: 1.2; opacity: .35; }
+.focus-art .flowx { animation: fa-flow 6s linear infinite; }
+@keyframes fa-flow { to { transform: translateX(-80px); } }
+.focus-art .orbit { transform-origin: 150px 48px; animation: fa-spin 9s linear infinite; }
+@keyframes fa-spin { to { transform: rotate(360deg); } }
+.focus-art .drop { animation: fa-drop 1.4s linear infinite; animation-delay: var(--dd); }
+@keyframes fa-drop { 0% { transform: translateY(-14px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
+.focus-art .node { transform-box: fill-box; transform-origin: center; animation: fa-glow 2.4s ease-in-out infinite; animation-delay: var(--dd); }
+@keyframes fa-glow { 50% { fill: var(--text); transform: scale(1.5); } }
+.focus-art .scan { animation: fa-scan 3s ease-in-out infinite alternate; }
+@keyframes fa-scan { to { transform: translateX(160px); } }

@@ -610,9 +610,22 @@
     $('#sceneMode').textContent = 'CLASS: HYDRO · ' + pubs.length + ' PAPERS';
   }
 
+  // a small moving scene for each focus area: flowing water, an orbiting satellite, rain over a trend line, a neural network
+  const FOCUS_ART = {
+    wave: () => { let d = 'M0 52'; for (let x = 0; x <= 480; x += 10) d += ' L' + x + ' ' + (52 + 14 * Math.sin(x / 40 * Math.PI)).toFixed(1); let d2 = 'M0 66'; for (let x = 0; x <= 480; x += 10) d2 += ' L' + x + ' ' + (66 + 8 * Math.sin(x / 40 * Math.PI + 1.2)).toFixed(1);
+      return '<g class="flowx"><path class="fa-line" d="' + d + '"/><path class="fa-soft" d="' + d2 + '"/></g><rect x="20" y="18" width="6" height="66" class="fa-dot" opacity=".35"/><g fill="currentColor" font-size="9" opacity=".6"></g>'; },
+    satellite: () => '<path class="fa-soft" d="M0 80 C60 60 90 86 150 70 S250 50 320 74"/><rect class="scan" x="0" y="8" width="3" height="88" fill="var(--accent)" opacity=".7"/><g class="orbit"><circle cx="150" cy="10" r="5" class="fa-acc"/><rect x="138" y="7" width="8" height="6" class="fa-dot"/><rect x="154" y="7" width="8" height="6" class="fa-dot"/></g><circle cx="150" cy="48" r="38" fill="none" stroke="var(--line)" stroke-dasharray="3 5"/>',
+    cloud: () => '<path d="M110 40a18 18 0 0 1 34-8 14 14 0 0 1 24 10 12 12 0 0 1-2 24h-54a14 14 0 0 1-2-26z" class="fa-dot" opacity=".85"/>' +
+      [118, 132, 146, 160].map((x, i) => '<line class="drop" style="--dd:' + i * 0.33 + 's" x1="' + x + '" y1="70" x2="' + (x - 3) + '" y2="80" stroke="var(--river)" stroke-width="2" stroke-linecap="round"/>').join('') +
+      '<path class="fa-line" d="M200 80 L230 72 L260 76 L290 60 L320 64" stroke-dasharray="4 4"/><circle class="fa-acc" cx="320" cy="64" r="4"/>',
+    chip: () => { const L = [[60, [20, 48, 76]], [150, [30, 62]], [240, [20, 48, 76]], [320, [48]]]; let s = '';
+      for (let a = 0; a < L.length - 1; a++) for (const y1 of L[a][1]) for (const y2 of L[a + 1][1]) s += '<line class="edge" x1="' + L[a][0] + '" y1="' + y1 + '" x2="' + L[a + 1][0] + '" y2="' + y2 + '"/>';
+      let k = 0; L.forEach(([x, ys]) => ys.forEach((y) => { s += '<circle class="fa-dot node" style="--dd:' + (k++ * 0.22) + 's" cx="' + x + '" cy="' + y + '" r="5"/>'; })); return s; },
+  };
   function renderFocus() {
     $('#focusGrid').innerHTML = (DATA.focusAreas || []).map((f, i) =>
       '<article class="card focus reveal" style="--d:' + i * 70 + 'ms">' +
+      '<svg class="focus-art" viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (FOCUS_ART[f.icon] || FOCUS_ART.chip)() + '</svg>' +
       '<div class="focus-icon">' + svg('<path fill="currentColor" d="' + (FOCUS_ICONS[f.icon] || FOCUS_ICONS.chip) + '"/>', 28) + '</div>' +
       '<h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p></article>').join('');
   }
@@ -777,7 +790,8 @@
     const pct = (m) => ((m - min) / span * 100).toFixed(2) + '%';
     let ticks = '';
     for (let m = min; m <= max; m++) {
-      if (m % 12 === 0) ticks += '<span class="g-tick year" style="left:' + pct(m) + '"><b>' + (m / 12) + '</b></span>';
+      // a year label next to the "now" marker would print over it, so that one keeps its line but drops the number
+      if (m % 12 === 0) ticks += '<span class="g-tick year" style="left:' + pct(m) + '">' + (Math.abs(m - nowM - 0.5) < span * 0.06 ? '' : '<b>' + (m / 12) + '</b>') + '</span>';
       else if (m % 3 === 0) ticks += '<span class="g-tick" style="left:' + pct(m) + '"></span>';
     }
     ticks += '<span class="g-now" style="left:' + pct(nowM + 0.5) + '"><b>now</b></span>';
