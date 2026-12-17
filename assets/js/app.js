@@ -327,7 +327,7 @@
     depend: [['g1', 'How the Dependability Analyzer works'], ['g2', 'Dependable maximum water level'], ['g3', '80% dependable low level, month by month'], ['1', 'In the tool: dependable maximum curve'], ['3', 'In the tool: minimum curve with its settings']],
     cn: [['g1', 'How the Composite CN Calculator works'], ['g2', 'Runoff from rainfall for different curve numbers'], ['g3', 'Composite CN per sub-catchment, AMC I to III'], ['2', 'In the tool: CN, runoff and volume per sub-catchment'], ['1', 'In the tool: the sheet pasted from Excel']],
     profile: [['g1', 'How River Profile Studio works'], ['g2', 'A surveyed cross-section'], ['g3', 'Thalweg along the reach'], ['1', 'In the tool: cross-section inspector'], ['2', 'In the tool: longitudinal profile with bank crests']],
-    catchment: [['g1', 'How Ababahika works, step by step'], ['g2', 'Slope classes per catchment'], ['g3', 'Drainage area behind each sluice'], ['1', 'In the tool: Polder 35/1, embankment, sluices and DEM'], ['3', 'In the tool: catchments coloured by slope, with statistics']],
+    catchment: [['g1', 'How Ababahika works, step by step'], ['g2', 'Slope classes per catchment'], ['g3', 'Drainage area behind each sluice'], ['1', 'In the tool: Polder 35/1, embankment, sluices and DEM'], ['3', 'In the tool: khals traced as drainage lines inside the polder']],
     ml: [['g1', 'How Hydro ML Studio works, step by step'], ['g2', 'Observed against predicted discharge'], ['g3', 'What the model relies on'], ['2', 'In the tool: leaderboard of every model'], ['5', 'In the tool: feature importance']],
     dsbc: [['g1', 'How DSBC Studio works, step by step'], ['g2', 'Monsoon cycle before and after correction'], ['g3', 'Daily rainfall distribution after correction'], ['1', 'In the tool: calibration and test years'], ['3', 'In the tool: change in the climate signal, kept']],
   };
@@ -441,10 +441,17 @@
       if (pg) pg.addEventListener('animationend', () => view(k + 1));
       $$('.dots button', panel).forEach((d) => d.addEventListener('click', () => view(+d.dataset.k)));
       $$('.dk-btn', panel).forEach((b) => b.addEventListener('click', () => view(k + +b.dataset.step)));
-      const cards = $('.dk-cards', panel); let x0 = null;
-      if (cards) {
-        cards.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
-        cards.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { e.preventDefault(); view(k + (dx < 0 ? 1 : -1)); cards._swiped = true; } });
+      // swipe or drag sideways to turn; a click beside the front figure turns towards that side
+      const deckEl = $('.deck', panel); let x0 = null;
+      if (deckEl) {
+        deckEl.addEventListener('pointerdown', (e) => { x0 = e.clientX; deckEl._swiped = false; });
+        deckEl.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { view(k + (dx < 0 ? 1 : -1)); deckEl._swiped = true; } });
+        deckEl.addEventListener('pointercancel', () => { x0 = null; });
+        deckEl.addEventListener('click', (e) => {
+          if (deckEl._swiped || e.target.closest('[data-open]')) return;
+          const r = $('.dk-cards', deckEl).getBoundingClientRect();
+          view(k + (e.clientX < r.left + r.width / 2 ? -1 : 1));
+        });
       }
       view(0, true);
     };
@@ -484,7 +491,7 @@
     });
     panel.addEventListener('click', (e) => {
       const o = e.target.closest('[data-open]'); if (!o) return;
-      const c = o.closest('.dk-cards'); if (c && c._swiped) { c._swiped = false; return; }
+      const d = o.closest('.deck'); if (d && d._swiped) { d._swiped = false; return; }
       openShot(tools[currentIdx], k, o);
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { panel.classList.toggle('playing', en.isIntersecting); restart(); }, { threshold: 0.35 }).observe(panel);

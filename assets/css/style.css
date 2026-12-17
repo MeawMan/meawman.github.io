@@ -912,3 +912,11 @@ html.booted #boot { display: none; }
 @keyframes fa-glow { 50% { fill: var(--text); transform: scale(1.5); } }
 .focus-art .scan { animation: fa-scan 3s ease-in-out infinite alternate; }
 @keyframes fa-scan { to { transform: translateX(160px); } }
+/* the slider: anywhere beside the front figure turns it; dragging sideways turns it too */
+.deck { cursor: pointer; user-select: none; -webkit-user-select: none; }
+.deck .dk-open { cursor: zoom-in; }
+.deck .dk-card:not([data-pos="0"]):hover { filter: brightness(.75) saturate(.9); }
+/* timeline: the markers sit on top of the progress line, not under it */
+.tl-node { z-index: 2; }
+.tl-item.reveal, .tl-item.reveal.in { z-index: 1; }
+.timeline::after { z-index: 0; }

@@ -3,7 +3,7 @@
     "title": "Mahfujur Rahman Joy — Water Resources Engineer & Researcher",
     "description": "Portfolio of Mahfujur Rahman Joy: Research Consultant at CEGIS, M.Sc. (WRD) candidate at BUET. Hydrodynamic modeling, GIS & remote sensing, CMIP6 downscaling and machine learning for floods and droughts.",
     "siteUrl": "https://meawman.github.io/",
-    "updated": "2026-11-12"
+    "updated": "2026-12-17"
   },
   "settings": {
     "showPhone": false,
@@ -74,135 +74,135 @@
   ],
   "avatar": {
     "lines": [
-      "Hi! I'm Joy 👋",
-      "Currently modeling the Sandhya-Baleshwar basin 🌊",
-      "Poke me — I react 👆",
-      "Hit ☔ Rain and watch the river flood",
-      "Press Ctrl + K to open the command palette",
-      "1D, 2D, CMIP6, GEE… I speak fluent hydrology",
-      "Watch the satellite — it's scanning for floods 🛰️"
+      "Hi, I'm Joy.",
+      "Now modelling the Sandhya-Baleshwar basin.",
+      "Poke me.",
+      "Press Rain to flood the river.",
+      "Rivers, rain and remote sensing.",
+      "1D, 2D, CMIP6, GEE.",
+      "The satellite is looking for floods."
     ]
   },
   "buddy": {
     "enabled": true,
     "sections": {
-      "about": "This is what I nerd out about 🤓",
-      "tools": "Try my tools — they run right in your browser 🛠️",
-      "experience": "My quest log — newest first ⚔️",
-      "map": "Hover a dot — each one is a place I've studied 📍",
-      "research": "My published papers 📄 Try the Cite button!",
-      "skills": "My toolbox. GEE is my favourite 🛰️",
-      "education": "SUST → BUET. Still leveling up 🎓",
-      "leadership": "Teams I've helped run 🤝",
-      "contact": "Type 'help' in the terminal 👇"
+      "about": "The four things I work on.",
+      "tools": "Pick a tool to see its figures.",
+      "experience": "Newest role first.",
+      "map": "Tap a dot to see the study.",
+      "research": "Cite copies a reference.",
+      "skills": "The software I use most.",
+      "education": "SUST, then BUET.",
+      "leadership": "Teams I've helped lead.",
+      "contact": "Type help in the terminal."
     }
   },
   "studyAreas": [
     {
-      "name": "Sandhya-Baleshwar River Basin",
+      "name": "Sandhya-Baleshwar basin",
       "lon": 90.05,
       "lat": 22.55,
       "current": true,
-      "what": "Integrated water resources management feasibility study — 1D/2D hydrodynamic modeling",
+      "what": "IWRM feasibility study with 1D/2D hydrodynamic models",
       "org": "CEGIS",
       "year": "2026–"
     },
     {
-      "name": "Burishwar-Payra River Basin",
+      "name": "Burishwar-Payra basin",
       "lon": 90.2,
       "lat": 22.2,
       "current": false,
-      "what": "Integrated water resources management feasibility study — flood, erosion, polder and estuary management",
+      "what": "IWRM study of floods, erosion, polders and the estuary",
       "org": "BWDB IWRM study",
       "year": ""
     },
     {
-      "name": "Khulna Coastal Polders (5 polders)",
+      "name": "Khulna coastal polders",
       "lon": 89.36,
       "lat": 22.55,
       "current": false,
-      "what": "Five polders around the Kurulia and Shibsa rivers",
+      "what": "Five polders on the Kurulia and Shibsa rivers",
       "org": "ADB project",
       "year": ""
     },
     {
-      "name": "North Rajshahi Irrigation Project (NRIP)",
+      "name": "North Rajshahi irrigation",
       "lon": 88.45,
       "lat": 24.58,
       "current": false,
-      "what": "Irrigation development in the Barind tract of north Rajshahi",
+      "what": "Irrigation development in the Barind tract",
       "org": "NRIP",
       "year": ""
     },
     {
-      "name": "Cox's Bazar Watersheds",
+      "name": "Cox's Bazar watersheds",
       "lon": 92.12,
       "lat": 21.2,
       "current": false,
-      "what": "Watershed management for four watersheds: Rezu Khal, Hnila, Baruakhali and Palongkhali",
+      "what": "Managing the Rezu Khal, Hnila, Baruakhali and Palongkhali watersheds",
       "org": "FAO project",
       "year": ""
     },
     {
-      "name": "Sylhet Region",
+      "name": "Sylhet",
       "lon": 91.87,
       "lat": 24.89,
       "current": false,
-      "what": "Extreme floods and their impacts — remote sensing & deep learning",
+      "what": "Extreme floods mapped with remote sensing and deep learning",
       "org": "SUST Research Center",
       "year": "2025–26"
     },
     {
-      "name": "Feni & Southeast Floodplain",
+      "name": "Feni floodplain",
       "lon": 91.4,
       "lat": 23.02,
       "current": false,
-      "what": "Crop damage assessment for the Aug 2024 and Jul 2025 floods",
+      "what": "Crop damage from the Aug 2024 and Jul 2025 floods",
       "org": "BRRI Agromet Lab",
       "year": "2025"
     },
     {
-      "name": "Jamuna River (Sirajganj reach)",
+      "name": "Jamuna at Sirajganj",
       "lon": 89.7,
       "lat": 24.45,
       "current": false,
-      "what": "Spatio-temporal erosion & accretion with satellite imagery and GEE",
+      "what": "Bank erosion and accretion from satellite imagery",
       "org": "ICCEI 2025",
       "year": "2025"
     },
     {
-      "name": "Brahmaputra-Jamuna System",
+      "name": "Brahmaputra-Jamuna",
       "lon": 89.75,
       "lat": 25.35,
       "current": false,
-      "what": "Trends of rainfall and discharge",
+      "what": "Rainfall and discharge trends",
       "org": "RRI Technical Journal",
       "year": "2025"
     },
     {
-      "name": "Ganges (Padma) River",
+      "name": "Padma (Ganges)",
       "lon": 89.03,
       "lat": 24.07,
       "current": false,
-      "what": "Multi-decadal planform dynamics with Landsat imagery and GIS",
+      "what": "Decades of channel change from Landsat",
       "org": "ICCEI 2025",
       "year": "2025"
     },
     {
-      "name": "Rajshahi District",
+      "name": "Rajshahi",
       "lon": 88.6,
       "lat": 24.4,
       "current": false,
-      "what": "Landfill site suitability with GIS + MCDA",
+      "what": "Landfill site suitability with GIS and MCDA",
       "org": "ICCEI 2025",
       "year": "2025"
     },
     {
-      "name": "Dhaka (Zones W3 & W4)",
+      "name": "Dhaka zones W3 and W4",
       "lon": 90.41,
       "lat": 23.73,
       "current": false,
-      "what": "Sewerage network design and GIS database",
+      "what": "Sewer network design and GIS database",
       "org": "CCECC",
       "year": "2026"
     }

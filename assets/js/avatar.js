@@ -197,7 +197,7 @@
 
     const wake = () => {
       const now = performance.now();
-      if (this.sleeping) { this.sleeping = false; this.react('surprised', 900); if (!this.mini) this.say('Oh! I’m awake 😅'); }
+      if (this.sleeping) { this.sleeping = false; this.react('surprised', 900); if (!this.mini) this.say('Oh, I’m awake.'); }
       this.lastActive = now;
     };
     window.addEventListener('pointermove', (e) => {
@@ -230,7 +230,7 @@
     this.raining = !this.raining;
     if (this.raining) this.flash = 6;
     this.react(this.raining ? 'surprised' : 'smile', 1200);
-    this.say(this.raining ? 'Rain ON — watch the river rise 🌧️' : 'Flood receding… model stable ✅');
+    this.say(this.raining ? 'Rain on. Watch the river rise.' : 'Rain off. The flood recedes.');
     return this.raining;
   };
   // Clicking the avatar: a different reaction each time, and a remark if you keep poking
@@ -238,8 +238,8 @@
     const now = performance.now();
     this.clicks = this.clicks.filter((t) => now - t < 2500).concat(now);
     this.hop = now + 220;
-    if (this.clicks.length >= 5) { this.clicks = []; this.react('laugh', 1800); this.say('Okay, okay! I model floods, not pokes 😄'); return; }
-    const r = [['wink', 'Hey there 😉'], ['laugh', 'Haha, that tickles!'], ['smile', 'Nice to meet you 👋'], ['surprised', 'Whoa!']];
+    if (this.clicks.length >= 5) { this.clicks = []; this.react('laugh', 1800); this.say('I model floods, not pokes.'); return; }
+    const r = [['wink', 'Hey.'], ['laugh', 'That tickles.'], ['smile', 'Hi there.'], ['surprised', 'Whoa.']];
     const pick = r[(this.pokeIdx = ((this.pokeIdx || 0) + 1) % r.length)];
     this.react(pick[0], 1400);
     this.say(pick[1]);
