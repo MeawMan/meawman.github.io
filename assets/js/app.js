@@ -411,14 +411,13 @@
       const li = (a) => a.map((x) => '<li>' + esc(x) + '</li>').join('');
       const deck = list.length && dir
         ? '<div class="deck"><span class="prog" aria-hidden="true"></span>' +
-          '<button class="dk-btn prev" data-step="-1" aria-label="Previous figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
           '<div class="dk-cards">' + list.map(([f, c], n) => {
             const eager = n < 3 || n >= list.length - 2;
             return '<figure class="dk-card" data-n="' + n + '"><img ' + (eager ? 'src' : 'data-src') + '="' + figSrc(dir, f) + '" ' + (eager ? 'srcset' : 'data-srcset') + '="' + figSrc(dir, f) + ' 800w, ' + figSrc(dir, f, 1) + ' 1600w" sizes="(min-width: 960px) 620px, 92vw" alt="' + esc(t.name + ': ' + c) + '" width="800" height="500" loading="lazy" decoding="async" draggable="false" /></figure>';
           }).join('') +
           '<button class="dk-open" data-open aria-label="Enlarge this figure"></button></div>' +
-          '<button class="dk-btn next" data-step="1" aria-label="Next figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
-          '<div class="dk-bar"><span class="dk-n mono" aria-hidden="true"></span><p class="cap" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="dk-bar"><div class="dk-nav">' + '<button class="dk-btn prev" data-step="-1" aria-label="Previous figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' + '<span class="dk-n mono" aria-hidden="true"></span>' + '<button class="dk-btn next" data-step="1" aria-label="Next figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' + '</div><p class="cap" aria-live="polite"></p>' +
           '<div class="dots" role="group" aria-label="Figures for ' + esc(t.name) + '">' + list.map(([, c], n) => '<button aria-pressed="' + (n === 0) + '" data-k="' + n + '" aria-label="Figure ' + (n + 1) + ' of ' + list.length + ': ' + esc(c) + '"></button>').join('') + '</div></div>'
         : '';
       panel.innerHTML = '<div class="tb-main"><div class="tb-info">' +
@@ -479,7 +478,7 @@
     panel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { panel.classList.add('held'); restart(); } });
     panel.addEventListener('pointerleave', () => { panel.classList.remove('held'); restart(); });
     panel.addEventListener('keydown', (e) => {
-      if (!e.target.closest('.deck')) return;
+      if (!e.target.closest('.deck, .dk-nav')) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); view(k + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); view(k - 1); }
     });
