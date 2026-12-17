@@ -1028,8 +1028,8 @@
   function initAvatar() {
     const av = DATA.avatar || {};
     avatar = new window.PixelAvatar($('#scene'), $('#bubble'), { lines: av.lines });
-    const hour = new Date().getHours();
-    avatar.setTheme(hour >= 6 && hour < 18 ? 'light' : 'dark');
+    // the scene matches the page: day sky in light, night sky in dark
+    avatar.setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
     const rainBtn = $('#rainBtn'), shadesBtn = $('#shadesBtn');
     const rain = () => {
       const on = avatar.toggleRain(); rainBtn.setAttribute('aria-pressed', on);
