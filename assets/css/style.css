@@ -920,3 +920,6 @@ html.booted #boot { display: none; }
 .tl-node { z-index: 2; }
 .tl-item.reveal, .tl-item.reveal.in { z-index: 1; }
 .timeline::after { z-index: 0; }
+/* XP label: under the header in the empty side margin; where there is no margin the progress bar alone shows it */
+.xp em { top: 80px; right: 16px; }
+@media (max-width: 1299px) { .xp em { display: none; } }
