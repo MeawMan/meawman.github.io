@@ -799,10 +799,6 @@ html.booted #boot { display: none; }
 .dk-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
 .dk-btn:hover { background: var(--c); border-color: var(--c); color: var(--accent-ink); }
 .dk-btn:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-.deck .prog { position: absolute; left: 0; top: 0; z-index: 7; width: 100%; height: 3px; background: var(--c); transform-origin: left; transform: scaleX(0); pointer-events: none; }
-.deck .prog.run { animation: prog 5.2s linear forwards; }
-.tb-panel.held .prog, .tb-panel:focus-within .prog { animation-play-state: paused; }
-@keyframes prog { to { transform: scaleX(1); } }
 .dk-bar { display: flex; align-items: center; gap: 12px; padding: 10px 2px 0; }
 .dk-n { flex: none; font-size: 12px; color: var(--dim); min-width: 3.4em; text-align: center; }
 .cap { flex: 1; min-width: 0; margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--text); }
@@ -906,7 +902,7 @@ html.booted #boot { display: none; }
 @keyframes fa-flow { to { transform: translateX(-80px); } }
 .focus-art .orbit { transform-origin: 150px 48px; animation: fa-spin 9s linear infinite; }
 @keyframes fa-spin { to { transform: rotate(360deg); } }
-.focus-art .drop { animation: fa-drop 1.4s linear infinite; animation-delay: var(--dd); }
+.focus-art .drop { animation: fa-drop 1.4s linear infinite; animation-delay: calc(var(--dd) - 3s); }
 @keyframes fa-drop { 0% { transform: translateY(-14px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
 .focus-art .node { transform-box: fill-box; transform-origin: center; animation: fa-glow 2.4s ease-in-out infinite; animation-delay: var(--dd); }
 @keyframes fa-glow { 50% { fill: var(--text); transform: scale(1.5); } }
@@ -923,3 +919,6 @@ html.booted #boot { display: none; }
 /* XP label: under the header in the empty side margin; where there is no margin the progress bar alone shows it */
 .xp em { top: 80px; right: 16px; }
 @media (max-width: 1299px) { .xp em { display: none; } }
+/* card scenes hold still until pointed at (or, on touch, for one short play as they arrive) */
+.focus .focus-art * { animation-play-state: paused; }
+.focus:hover .focus-art *, .focus.play .focus-art * { animation-play-state: running; }

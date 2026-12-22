@@ -410,7 +410,7 @@
       const io = TOOL_IO[t.icon] || { in: [], out: [] }, list = FIGS[t.icon] || [], dir = io.shot, open = st !== 'soon' && openHref(t);
       const li = (a) => a.map((x) => '<li>' + esc(x) + '</li>').join('');
       const deck = list.length && dir
-        ? '<div class="deck"><span class="prog" aria-hidden="true"></span>' +
+        ? '<div class="deck">' +
           '<div class="dk-cards">' + list.map(([f, c], n) => {
             const eager = n < 3 || n >= list.length - 2;
             return '<figure class="dk-card" data-n="' + n + '"><img ' + (eager ? 'src' : 'data-src') + '="' + figSrc(dir, f) + '" ' + (eager ? 'srcset' : 'data-srcset') + '="' + figSrc(dir, f) + ' 800w, ' + figSrc(dir, f, 1) + ' 1600w" sizes="(min-width: 960px) 620px, 92vw" alt="' + esc(t.name + ': ' + c) + '" width="800" height="500" loading="lazy" decoding="async" draggable="false" /></figure>';
@@ -437,8 +437,6 @@
       $$('.tb-art .ta-pt, .tb-art .ta-dot', panel).forEach((p, k) => p.style.setProperty('--i', k));
       // the deck
       k = 0;
-      const pg = $('.prog', panel);
-      if (pg) pg.addEventListener('animationend', () => view(k + 1));
       $$('.dots button', panel).forEach((d) => d.addEventListener('click', () => view(+d.dataset.k)));
       $$('.dk-btn', panel).forEach((b) => b.addEventListener('click', () => view(k + +b.dataset.step)));
       // swipe or drag sideways to turn; a click beside the front figure turns towards that side
@@ -457,7 +455,7 @@
     };
 
     // fan the deck around figure n: it sits in front, the next two wait on the right and the previous two on the left
-    let k = 0, timer = 0;
+    let k = 0;
     const figs = () => FIGS[tools[currentIdx].icon] || [];
     function view(n, quiet) {
       const cards = $$('.dk-card', panel), m = cards.length; if (!m) return;
@@ -473,17 +471,7 @@
       const cp = $('.cap', panel); cp.textContent = figs()[k][1];
       if (!quiet) { cp.classList.remove('swap'); void cp.offsetWidth; cp.classList.add('swap'); }
       $('.dk-n', panel).textContent = (k + 1) + ' / ' + m;
-      restart();
     }
-    // it turns on its own only while on screen, motion is allowed and nobody is pointing at it
-    function restart() {
-      clearTimeout(timer); const pg = $('.prog', panel); if (!pg) return;
-      pg.classList.remove('run'); void pg.offsetWidth;
-      if (reduced || !panel.classList.contains('playing') || panel.classList.contains('held')) return;
-      pg.classList.add('run');
-    }
-    panel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { panel.classList.add('held'); restart(); } });
-    panel.addEventListener('pointerleave', () => { panel.classList.remove('held'); restart(); });
     panel.addEventListener('keydown', (e) => {
       if (!e.target.closest('.deck, .dk-nav')) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); view(k + 1); }
@@ -494,9 +482,6 @@
       const d = o.closest('.deck'); if (d && d._swiped) { d._swiped = false; return; }
       openShot(tools[currentIdx], k, o);
     });
-    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { panel.classList.toggle('playing', en.isIntersecting); restart(); }, { threshold: 0.35 }).observe(panel);
-    else panel.classList.add('playing');
-
     box.addEventListener('click', (e) => {
       const catBtn = e.target.closest('.tb-filter button');
       if (catBtn) {
@@ -634,6 +619,16 @@
       '<svg class="focus-art" viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (FOCUS_ART[f.icon] || FOCUS_ART.chip)() + '</svg>' +
       '<div class="focus-icon">' + svg('<path fill="currentColor" d="' + (FOCUS_ICONS[f.icon] || FOCUS_ICONS.chip) + '"/>', 28) + '</div>' +
       '<h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p></article>').join('');
+    // the scenes move while pointed at; touch screens can't hover, so each plays once as it scrolls into view
+    if (!reduced && 'IntersectionObserver' in window && matchMedia('(hover: none)').matches) {
+      const io = new IntersectionObserver((es) => es.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        en.target.classList.add('play');
+        setTimeout(() => en.target.classList.remove('play'), 6000);
+      }), { threshold: 0.6 });
+      $$('.focus', $('#focusGrid')).forEach((c) => io.observe(c));
+    }
   }
 
   function renderExperience() {
