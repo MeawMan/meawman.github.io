@@ -339,25 +339,6 @@
     return site && toolSlug(t) ? safeUrl(site.replace(/\/?$/, '/') + 'tools/' + encodeURIComponent(toolSlug(t)) + '/') : '';
   }
 
-  // MeawLearn: the page says "Coming soon" until the app's server confirms a version is open for download
-  const APP_SERVER = 'https://meawlearn-access.meawlearn.workers.dev';
-  async function initAppDownload() {
-    const box = $('#appGet'); if (!box || !window.fetch) return;
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10000);
-    try {
-      const res = await fetch(APP_SERVER + '/api/latest', { signal: stop.signal, cache: 'no-store' });
-      const info = res.ok ? await res.json() : null;
-      if (!info || info.ok !== true) return;
-      const link = document.createElement('a');
-      link.className = 'btn primary'; link.href = APP_SERVER + '/download'; link.textContent = 'Download MeawLearn';
-      const version = String(info.label || '').trim().split(' ')[0], bytes = Number(info.bytes);
-      const meta = document.createElement('p');
-      meta.className = 'app-meta mono';
-      meta.textContent = [version && 'Version ' + version, bytes > 0 && Math.round(bytes / 1024).toLocaleString('en') + ' KB'].filter(Boolean).join(' · ');
-      box.replaceChildren(link, meta);
-    } catch (e) { /* closed or unreachable: "Coming soon" stays */ } finally { clearTimeout(timer); }
-  }
-
   function renderTools() {
     const tools = (DATA.tools || []).filter((t) => t.name);
     const box = $('#toolbox');
@@ -1309,7 +1290,7 @@
     boot(settings.bootScreen !== false);
     if (settings.flowBackground === false) document.body.classList.add('no-flow');
     $('#updated').textContent = (DATA.meta && DATA.meta.updated) || '';
-    renderMeta(); renderNav(); renderHero(); renderStats(); renderMarquee(); renderFocus(); renderTools(); initAppDownload(); renderExperience(); renderGantt(); renderMap();
+    renderMeta(); renderNav(); renderHero(); renderStats(); renderMarquee(); renderFocus(); renderTools(); renderExperience(); renderGantt(); renderMap();
     renderPubTabs(); renderPubs(); renderSkills(); renderEducation(); renderLeadership(); renderContact();
     const actions = initAvatar();
     bindGlobal(); initShot(); initPalette(actions); initBuddy(actions); initModal(); initTerminal(actions); konami(actions);

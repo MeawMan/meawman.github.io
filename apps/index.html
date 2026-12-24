@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- "js ready": the shared stylesheet hides the page without them; everything here is plain HTML -->
+<html lang="en" class="js ready" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apps · Mahfujur Rahman Joy</title>
+  <meta name="description" content="Apps by Mahfujur Rahman Joy. MeawLearn is an Android study app for BCS and job exam preparation." />
+  <link rel="canonical" href="https://meawman.github.io/apps/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://meawman.github.io/apps/" />
+  <meta property="og:title" content="Apps · Mahfujur Rahman Joy" />
+  <meta property="og:description" content="MeawLearn: an Android study app for BCS and job exam preparation." />
+  <meta name="theme-color" content="#06080f" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="../assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261224b" />
+  <script>
+    // dark unless the visitor picked light before
+    try { if (localStorage.getItem('mrj_theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f5fa'); } } catch (e) {}
+  </script>
+</head>
+<body class="apps-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="nav">
+    <a href="../" class="logo">
+      <span class="logo-mark" aria-hidden="true"><img src="../assets/favicon.svg" alt="" width="40" height="40" /></span>
+      <span class="logo-text"><b>Mahfujur Rahman Joy</b><small>Back to portfolio</small></span>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeBtn" title="Toggle theme" aria-label="Toggle light or dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1zM7 9h2V7h6v2h2v6h-2v2H9v-2H7z"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M9 2h6v2h-4v2H9v4H7v4h2v4h2v2h4v-2h4v-2h2v-4h-2v2h-2v2h-6v-2H9v-4H7v-2h2V6h2V4H9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Apps</h1>
+    <article class="card app-card">
+      <div class="app-text">
+        <h2>MeawLearn</h2>
+        <p>A study app for BCS and job exam preparation. Part of it is free; you can request the full book inside the app.</p>
+      </div>
+      <!-- One .app-get block per platform. For iPhone, add a second block here with an App Store link. -->
+      <div class="app-gets">
+        <div class="app-get">
+          <h3>Android</h3>
+          <div id="appGet" aria-live="polite"><p class="app-soon">Coming soon</p></div>
+          <p class="app-note">Android only. Allow installing from your browser when asked.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year">2026</span> Mahfujur Rahman Joy</span>
+    <a href="../">Portfolio</a>
+  </footer>
+  <script src="../assets/js/apps.js?v=20261224b"></script>
+</body>
+</html>
