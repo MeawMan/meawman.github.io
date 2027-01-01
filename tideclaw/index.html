@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="assets/icon-192.png">
+  <title>TIDECLAW — The Drowned Bell</title>
+  <meta name="description" content="A side-view feline martial arts fighter in a flooding delta city. Story, arcade, local battles and real-time online duels. Play TIDECLAW 2.0 by Meawman in your browser.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="keysettings.css">
+  <link rel="stylesheet" href="fighters.css">
+  <link rel="stylesheet" href="online.css">
+</head>
+<body>
+  <main id="app">
+    <div id="stage-wrap">
+      <canvas id="game" width="1280" height="720" aria-label="Fight arena"></canvas>
+      <div id="ui" aria-live="polite"></div>
+    </div>
+    <p id="hint" class="hint">P1: WASD · F light · G heavy · H parry · R dash &nbsp;|&nbsp; P2: Arrows · , light · . heavy · / parry · RShift dash &nbsp;|&nbsp; Esc pause</p>
+  </main>
+  <noscript>This game needs JavaScript (ES modules).</noscript>
+  <script defer src="peer.min.js"></script>
+  <script type="module" src="game.min.js"></script>
+</body>
+</html>

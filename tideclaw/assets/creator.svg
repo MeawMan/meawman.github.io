@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 120" width="2790" height="360" fill="#f7fcff" role="img" aria-label="MEAWMAN">
+  <defs>
+    <path id="m" d="M2 110 14 5 65 42 116 5 128 110H98L92 59 65 79 38 59 32 110Z"/>
+    <path id="a" fill-rule="evenodd" d="M0 110 54 14H84L138 110H103L95 94H43L35 110ZM56 70H82L69 45Z"/>
+  </defs>
+  <use href="#m"/>
+  <path d="M140 14H234V39H170V50H226V73H170V85H234V110H140Z"/>
+  <use href="#a" x="244"/>
+  <path fill="#18ebfa" d="M351 14H384L408 62 433 14H455L480 62 504 14H537L489 110H469L444 63 419 110H399Z"/>
+  <use href="#m" x="538"/>
+  <use href="#a" x="676"/>
+  <path d="M824 110V14H853L897 65V14H927V110H898L854 60V110Z"/>
+</svg>
