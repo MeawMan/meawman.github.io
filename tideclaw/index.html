@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="assets/icon-192.png">
   <title>TIDECLAW — The Drowned Bell</title>
-  <meta name="description" content="A side-view feline martial arts fighter in a flooding delta city. Story, arcade, local battles and real-time online duels. Play TIDECLAW 2.0 by Meawman in your browser.">
+  <meta name="description" content="A side-view feline martial arts fighter in a flooding delta city. Story, arcade, local battles and real-time online duels. Play TIDECLAW 2.4 by Meawman in your browser.">
   <meta name="theme-color" content="#0b1220">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mobile.css">
@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="keysettings.css">
   <link rel="stylesheet" href="fighters.css">
   <link rel="stylesheet" href="online.css">
+  <link rel="stylesheet" href="rounds.css">
+  <link rel="stylesheet" href="updates.css">
 </head>
 <body>
   <main id="app">
@@ -26,5 +28,21 @@
   <noscript>This game needs JavaScript (ES modules).</noscript>
   <script defer src="peer.min.js"></script>
   <script type="module" src="game.min.js"></script>
-</body>
+<style>#privacyBox{display:none;position:fixed;inset:0;z-index:2147483646;pointer-events:auto;background:#06111d;color:#e7eef6;font:16px/1.45 system-ui;padding:14px 6vw;overflow:auto;touch-action:pan-y;text-align:left;user-select:text}#privacyBox.active{display:block}#privacyBox *{touch-action:pan-y;pointer-events:auto}#privacyBox h1,#privacyBox h2{color:#ffc465;line-height:1.2;font-size:21px;margin:16px 0 10px}#privacyBox p{margin:10px auto;max-width:800px}#privacyBox a{color:#76eeff}#privacyBox button{position:sticky;top:0;background:#6ee6f9;color:#06111d;padding:10px 20px;border-radius:8px;font:bold 15px system-ui}</style>
+<div id="privacyBox" role="dialog" aria-modal="true" aria-label="Privacy policy"><button id="dismissPolicy">Close</button><h3>Update checks</h3><p>When the title screen opens, the game requests a public version file from GitHub Pages. GitHub receives your IP address and normal connection information. TIDECLAW sends no game saves or player names with that request. You can play offline.</p><h1>TIDECLAW privacy policy</h1>
+<p>Android edition · MEAWMAN Games · Mahfujur Rahman Joy<br>Revised 1 January 2027</p>
+<p>For privacy, support or deletion requests, email <strong>mahfuj2sust@gmail.com</strong>. Please avoid sending passwords, live room codes or payment details.</p>
+<h2>Playing solo</h2>
+<p>You can play offline without signing in. TIDECLAW has no advertising, purchases, analytics SDK or publisher-operated cloud account. The app saves progress, fighter mastery, rewards, settings, match records and your last online nickname locally in Android WebView storage. The app does not sell personal data.</p>
+<h2>Playing with a friend</h2>
+<p>Multiplayer is optional. To pair and keep the fight in sync, devices exchange connection details, session codes, fighter and outfit choices, game rules, button inputs and timing information. Online opponents can see your chosen nickname and may learn your IP address. Use a nickname unrelated to your real name and share invitations privately. A person with the code may be able to join.</p>
+<p>Online duel uses PeerJS Cloud for signaling. It receives network addresses, temporary peer or room identifiers and connection setup messages. Google STUN and PeerJS TURN services may receive IP addresses and network details to connect the devices. TURN can relay encrypted WebRTC game traffic. These providers may process operational logs under their own policies. We cannot set their retention periods. The app does not request access to your camera or microphone. A separate camera app can scan an invitation.</p>
+<h2>Local connections and permissions</h2>
+<p>Wi-Fi, hotspot and browser-host matches use local addresses, room information and network discovery messages. These local connections may send data without application-level encryption. Use a trusted private network. Bluetooth uses nearby device names and addresses for discovery, pairing and connection. Hosting can make your device visible to nearby devices.</p>
+<p>On Android 12 and newer we request Nearby devices permissions for Bluetooth scanning, connection and advertising. On Android 8–11 Android may require precise location permission for Bluetooth discovery. TIDECLAW does not read GPS coordinates, infer your physical location or track location in the background. You may decline or revoke access in Android Settings and continue playing solo. Vibration provides touch feedback.</p>
+<h2>Retention and deletion</h2>
+<p>Leave a room to end your session. The game keeps connection state in memory for play and reconnection, and does not send an archive of matches to MEAWMAN. Local records remain until overwritten or cleared. To erase all local saves, including your nickname, use Android Settings → Apps → TIDECLAW → Storage → Clear data, or uninstall the app. This erases progress. It cannot remove information already seen or retained by another player.</p>
+<p>If you email us, we use your address and message to handle your request. We keep correspondence only as needed for support, disputes or legal obligations. Contact us to request access, correction or deletion. The game is intended for teens and adults. If a child has provided personal information, please contact us.</p>
+<h2>Service information</h2>
+<p>The public policy page is served by GitHub Pages. Visiting it sends normal web request information, including an IP address, to GitHub. The in-game policy opens offline. Provider information is available at peerjs.com, policies.google.com/privacy and docs.github.com under GitHub General Privacy Statement. Changes to this policy will be reflected in the revision date.</p></div></body>
 </html>
